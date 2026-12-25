@@ -177,6 +177,7 @@
     <child name="window-switcher" schema="org.gnome.shell.window-switcher"/>
     <child name="world-clocks" schema="org.gnome.shell.world-clocks"/>
     <child name="weather" schema="org.gnome.shell.weather"/>
+    <child name="desktop-icons" schema="org.gnome.shell.desktop-icons"/>
   </schema>
 
   <schema id="org.gnome.shell.keybindings" path="/org/gnome/shell/keybindings/"
@@ -412,6 +413,92 @@
         The location for which to show a forecast
       </description>
       <default>[]</default>
+    </key>
+  </schema>
+
+  <schema id="org.gnome.shell.desktop-icons" path="/org/gnome/shell/desktop-icons/"
+          gettext-domain="@GETTEXT_PACKAGE@">
+    <key name="enabled" type="b">
+      <default>true</default>
+      <summary>Show icons on the desktop</summary>
+      <description>
+        Whether the contents of the desktop folder are shown on the desktop.
+      </description>
+    </key>
+    <key name="icon-size" type="s">
+      <choices>
+        <choice value='tiny'/>
+        <choice value='small'/>
+        <choice value='standard'/>
+        <choice value='large'/>
+      </choices>
+      <default>'tiny'</default>
+      <summary>Size of the desktop icons</summary>
+      <description>
+        The size of the icons on the desktop.
+      </description>
+    </key>
+    <key name="show-home" type="b">
+      <default>true</default>
+      <summary>Show the home folder</summary>
+      <description>
+        Whether an icon for the home folder is shown on the desktop.
+      </description>
+    </key>
+    <key name="start-corner" type="s">
+      <choices>
+        <choice value='top-left'/>
+        <choice value='top-right'/>
+        <choice value='bottom-left'/>
+        <choice value='bottom-right'/>
+      </choices>
+      <default>'top-left'</default>
+      <summary>Corner for new icons</summary>
+      <description>
+        The corner of the screen from which new icons are placed.
+      </description>
+    </key>
+    <key name="show-drop-place" type="b">
+      <default>true</default>
+      <summary>Highlight the drop place</summary>
+      <description>
+        Whether the place where dragged icons would be put is highlighted.
+      </description>
+    </key>
+    <key name="show-link-emblem" type="b">
+      <default>true</default>
+      <summary>Add an emblem to links</summary>
+      <description>
+        Whether symbolic links are marked with an emblem.
+      </description>
+    </key>
+    <key name="keep-arranged" type="b">
+      <default>false</default>
+      <summary>Keep icons arranged</summary>
+      <description>
+        Whether the icons are always kept in the order given by “arrange-order”.
+      </description>
+    </key>
+    <key name="sort-special-folders" type="b">
+      <default>false</default>
+      <summary>Arrange the home folder</summary>
+      <description>
+        Whether the home folder is moved as well when icons are arranged.
+      </description>
+    </key>
+    <key name="arrange-order" type="s">
+      <choices>
+        <choice value='name'/>
+        <choice value='descending-name'/>
+        <choice value='modified-time'/>
+        <choice value='kind'/>
+        <choice value='size'/>
+      </choices>
+      <default>'name'</default>
+      <summary>Order of arranged icons</summary>
+      <description>
+        The order in which icons are arranged.
+      </description>
     </key>
   </schema>
 </schemalist>
