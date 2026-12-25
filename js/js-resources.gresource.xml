@@ -178,7 +178,15 @@
     <file>ui/status/powerProfiles.js</file>
     <file>ui/status/remoteAccess.js</file>
     <file>ui/status/rfkill.js</file>
+<<<<<<< HEAD
     <file>ui/status/screenshot.js</file>
+=======
+    <file>ui/status/statusNotifier/buttons.js</file>
+    <file>ui/status/statusNotifier/dbusMenu.js</file>
+    <file>ui/status/statusNotifier/icon.js</file>
+    <file>ui/status/statusNotifier/item.js</file>
+    <file>ui/status/statusNotifier/watcher.js</file>
+>>>>>>> win/tray-netspeed
     <file>ui/status/system.js</file>
     <file>ui/status/thunderbolt.js</file>
     <file>ui/status/volume.js</file>

@@ -4321,3 +4321,11 @@ msgstr "Системные звуки"
 
 #~ msgid "Turn off"
 #~ msgstr "Выключить"
+
+#: js/ui/status/netSpeed.js
+msgid "Network Speed"
+msgstr "Скорость сети"
+
+#: js/ui/status/trayOverflow.js
+msgid "Tray Icons"
+msgstr "Значки в трее"

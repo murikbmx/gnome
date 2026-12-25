@@ -85,6 +85,7 @@ js/ui/status/darkMode.js
 js/ui/status/dwellClick.js
 js/ui/status/keyboard.js
 js/ui/status/location.js
+js/ui/status/netSpeed.js
 js/ui/status/network.js
 js/ui/status/nightLight.js
 js/ui/status/powerProfiles.js
@@ -93,6 +94,7 @@ js/ui/status/rfkill.js
 js/ui/status/screenshot.js
 js/ui/status/system.js
 js/ui/status/thunderbolt.js
+js/ui/status/trayOverflow.js
 js/ui/status/volume.js
 js/ui/switchMonitor.js
 js/ui/taskbar.js
