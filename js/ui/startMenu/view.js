@@ -335,9 +335,6 @@ export const StartMenuView = GObject.registerClass({
                 this._shortcutsBox.add_child(new AppButtonItem(this, app));
         }
 
-        this._shortcutsBox.add_child(new ButtonItem(this,
-            _('Menu Settings'), 'preferences-desktop-apps-symbolic',
-            () => this._openSettings('gnome-applications-panel.desktop')));
         this._shortcutsBox.add_child(new PowerButtonItem(this));
     }
 
