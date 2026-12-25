@@ -427,6 +427,15 @@ class ControlsManager extends St.Widget {
             if (this._a11ySettings.get_boolean('stickykeys-enable'))
                 return;
 
+            const {startMenu} = Main.panel.statusArea;
+            if (startMenu?.container.visible) {
+                startMenu.toggleMenu();
+                return;
+            }
+
+            if (Main.actionMode === Shell.ActionMode.POPUP)
+                return;
+
             const {initialState, finalState, transitioning} =
                 this._stateAdjustment.getStateTransitionParams();
 

@@ -110,6 +110,12 @@
     <file>ui/panel.js</file>
     <file>ui/showDesktopButton.js</file>
     <file>ui/startMenu.js</file>
+    <file>ui/startMenu/grid.js</file>
+    <file>ui/startMenu/items.js</file>
+    <file>ui/startMenu/menus.js</file>
+    <file>ui/startMenu/pinnedApps.js</file>
+    <file>ui/startMenu/search.js</file>
+    <file>ui/startMenu/view.js</file>
     <file>ui/taskbar.js</file>
     <file>ui/windowEffects.js</file>
     <file>ui/panelMenu.js</file>
