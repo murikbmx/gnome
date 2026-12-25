@@ -35,6 +35,7 @@ class TrayItemMenu extends PopupMenu.PopupMenu {
 
         this.actor.add_style_class_name('panel-menu');
         this.actor.add_style_class_name('tray-item-menu');
+        this.enableBlur();
         Main.uiGroup.add_child(this.actor);
         this.actor.hide();
     }

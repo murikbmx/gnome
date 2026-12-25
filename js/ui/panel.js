@@ -796,6 +796,7 @@ class PanelContextMenu extends PopupMenu.PopupMenu {
 
         this._panel = panel;
         this.actor.add_style_class_name('panel-context-menu');
+        this.enableBlur();
 
         this._addAppItem(_('Terminal'),
             ['org.gnome.Terminal.desktop', 'org.gnome.Console.desktop', 'org.gnome.Ptyxis.desktop']);
@@ -1229,8 +1230,10 @@ class Panel extends St.Widget {
     }
 
     _updateMenuSide(menu) {
-        if (menu instanceof PopupMenu.PopupMenu)
+        if (menu instanceof PopupMenu.PopupMenu) {
             menu.setArrowSide(Main.layoutManager.panelSide);
+            menu.enableBlur();
+        }
     }
 
     _hideIndicators() {

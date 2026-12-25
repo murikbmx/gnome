@@ -384,6 +384,7 @@ class TaskbarAppMenu extends AppMenu.AppMenu {
             favoritesSection: true,
             showSingleWindows: true,
         });
+        this.enableBlur();
 
         // Only close the windows that are represented in the taskbar
         this._quitItem.destroy();

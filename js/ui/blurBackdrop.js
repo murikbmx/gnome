@@ -65,10 +65,10 @@ class BlurBackdrop extends Clutter.Actor {
      * @param {object} params
      * @param {Clutter.Actor} params.source - what is below, at the origin of the stage
      * @param {number} params.blurRadius
-     * @param {number} params.cornerRadius
+     * @param {number} params.cornerRadius - in logical pixels
      * @param {string?} params.tintClass - style class of a layer above the blur
      */
-    constructor({source, blurRadius, cornerRadius, tintClass = null}) {
+    constructor({source, blurRadius, cornerRadius = 0, tintClass = null}) {
         super({clip_to_allocation: true});
 
         this._blurRadius = blurRadius;
@@ -91,6 +91,13 @@ class BlurBackdrop extends Clutter.Actor {
 
         this._corners = new RoundedCornersEffect();
         this.add_effect(this._corners);
+    }
+
+    set cornerRadius(radius) {
+        if (this._cornerRadius === radius)
+            return;
+        this._cornerRadius = radius;
+        this.queue_relayout();
     }
 
     vfunc_get_preferred_width() {
