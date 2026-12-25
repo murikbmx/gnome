@@ -102,9 +102,14 @@ $start_menu_radius: 8px;
   font-weight: bold;
 }
 
+$start_menu_page_padding: 6px;
+
 .start-menu-page {
-  padding: 0 6px 10px 6px;
+  padding: 0 $start_menu_page_padding 10px $start_menu_page_padding;
 }
+
+// 18px (5mm) between the apps and the sides of the menu
+.start-menu-grid { margin: 0 (18px - $start_menu_page_padding); }
 
 StScrollView.start-menu-scroll-view {
   &.small-vfade { -st-vfade-offset: 44px; }

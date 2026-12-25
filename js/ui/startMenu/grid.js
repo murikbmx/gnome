@@ -9,8 +9,8 @@ const REORDER_DELAY = 200;
 const REORDER_ANIMATION_TIME = 200;
 
 /**
- * A layout with a fixed number of equally sized columns, that is centered
- * in the available width and animates its children to new positions.
+ * A layout with a fixed number of equally sized columns, that are spread over
+ * the available width. It animates its children to new positions.
  */
 const GridLayout = GObject.registerClass(
 class StartMenuGridLayout extends Clutter.LayoutManager {
@@ -46,9 +46,11 @@ class StartMenuGridLayout extends Clutter.LayoutManager {
         return [width, height];
     }
 
-    _getOffset(container, availWidth) {
-        const [childWidth] = this._getChildSize(container);
-        return Math.max(0, Math.floor((availWidth - childWidth * this._columns) / 2));
+    // The distance between the start of a column and the start of the next
+    _getColumnPitch(childWidth, availWidth) {
+        if (this._columns < 2)
+            return childWidth;
+        return Math.max(childWidth, (availWidth - childWidth) / (this._columns - 1));
     }
 
     vfunc_get_preferred_width(container, _forHeight) {
@@ -66,7 +68,7 @@ class StartMenuGridLayout extends Clutter.LayoutManager {
     vfunc_allocate(container, box) {
         const [availWidth] = box.get_size();
         const [childWidth, childHeight] = this._getChildSize(container);
-        const offset = this._getOffset(container, availWidth);
+        const pitch = this._getColumnPitch(childWidth, availWidth);
         const rtl = container.get_text_direction() === Clutter.TextDirection.RTL;
         const childBox = new Clutter.ActorBox();
         const animate = this._animateNextAllocation;
@@ -80,7 +82,7 @@ class StartMenuGridLayout extends Clutter.LayoutManager {
                 column = this._columns - column - 1;
 
             childBox.set_origin(
-                box.x1 + offset + column * childWidth,
+                box.x1 + Math.floor(column * pitch),
                 box.y1 + row * childHeight);
             childBox.set_size(childWidth, childHeight);
 
@@ -107,8 +109,9 @@ class StartMenuGridLayout extends Clutter.LayoutManager {
         if (childWidth === 0 || childHeight === 0)
             return -1;
 
-        const offset = this._getOffset(container, container.width);
-        let column = Math.floor((x - offset) / childWidth);
+        // The space between two columns belongs to the closest one
+        const pitch = this._getColumnPitch(childWidth, container.width);
+        let column = Math.floor((x + (pitch - childWidth) / 2) / pitch);
         const row = Math.floor(y / childHeight);
         if (column < 0 || column >= this._columns || row < 0)
             return -1;
@@ -125,6 +128,7 @@ export const Grid = GObject.registerClass({
 }, class StartMenuGrid extends St.Widget {
     _init(columns, params) {
         super._init({
+            style_class: 'start-menu-grid',
             layout_manager: new GridLayout(columns),
             x_expand: true,
             ...params,
