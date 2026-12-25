@@ -3,6 +3,7 @@
 $start_menu_bg_color: rgba(48, 48, 49, 0.98);
 $start_menu_fg_color: rgb(223, 223, 223);
 $start_menu_dim_fg_color: rgba(223, 223, 223, 0.6);
+$start_menu_blurred_bg_color: rgba(36, 36, 38, 0.72);
 $start_menu_border_color: rgb(60, 60, 60);
 $start_menu_separator_color: rgba(255, 255, 255, 0.1);
 $start_menu_hover_bg_color: rgb(21, 83, 158);
@@ -60,6 +61,9 @@ $start_menu_radius: 8px;
   .popup-separator-menu-item .popup-separator-menu-item-separator {
     background-color: $start_menu_separator_color;
   }
+
+  &.blurred .popup-menu-content { background-color: $start_menu_blurred_bg_color; }
+  &.blurred .start-menu-entry { background-color: rgba(255, 255, 255, 0.08); }
 
   &.start-menu-popup .popup-menu-content {
     padding: 6px;
@@ -238,6 +242,7 @@ StScrollView.start-menu-scroll-view {
 .start-menu-shortcuts { spacing: 10px; }
 
 .start-menu-avatar.user-icon {
+  color: $start_menu_fg_color;
   icon-size: 32px;
   border-radius: $forced_circular_radius;
 

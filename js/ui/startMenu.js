@@ -3,9 +3,11 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import Clutter from 'gi://Clutter';
+import Gio from 'gi://Gio';
 import GObject from 'gi://GObject';
 import St from 'gi://St';
 
+import {BlurBackdrop} from './blurBackdrop.js';
 import * as Main from './main.js';
 import * as PanelMenu from './panelMenu.js';
 import * as PopupMenu from './popupMenu.js';
@@ -14,6 +16,8 @@ import {NewApps, PinnedApps} from './startMenu/pinnedApps.js';
 import {StartMenuView} from './startMenu/view.js';
 
 const MENU_HEIGHT = 700;
+const BLUR_RADIUS = 80;
+const CORNER_RADIUS = 8;
 
 class StartMenu extends PopupMenu.PopupMenu {
     constructor(sourceActor, pinnedApps, newApps) {
@@ -22,6 +26,14 @@ class StartMenu extends PopupMenu.PopupMenu {
         this.actor.add_style_class_name('start-menu');
         Main.uiGroup.add_child(this.actor);
         this.actor.hide();
+
+        this._settings = new Gio.Settings({schema_id: 'org.gnome.shell'});
+        this._backdrop = new BlurBackdrop({
+            source: global.window_group,
+            blurRadius: BLUR_RADIUS,
+            cornerRadius: CORNER_RADIUS,
+        });
+        this._boxPointer.setBackdrop(this._backdrop);
 
         this.view = new StartMenuView(pinnedApps, newApps);
         this.view.connect('close-requested', () => this.close());
@@ -44,9 +56,21 @@ class StartMenu extends PopupMenu.PopupMenu {
         this.view.style = `height: ${Math.min(MENU_HEIGHT, maxHeight)}px;`;
     }
 
+    _updateBackdrop() {
+        // The windows are somewhere else in the overview
+        this._backdrop.visible = this._settings.get_boolean('blur-effects') &&
+            !Main.overview.visible;
+        if (this._backdrop.visible)
+            this.actor.add_style_class_name('blurred');
+        else
+            this.actor.remove_style_class_name('blurred');
+    }
+
     open(params) {
         if (this.isOpen)
             return false;
+
+        this._updateBackdrop();
 
         this.view.reset();
         this._updateHeight();
