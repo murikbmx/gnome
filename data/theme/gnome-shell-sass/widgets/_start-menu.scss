@@ -62,8 +62,8 @@ $start_menu_radius: 8px;
     background-color: $start_menu_separator_color;
   }
 
-  &.blurred .popup-menu-content { background-color: $start_menu_blurred_bg_color; }
-  &.blurred .start-menu-entry { background-color: rgba(255, 255, 255, 0.08); }
+  .popup-menu-content.blurred { background-color: $start_menu_blurred_bg_color; }
+  .blurred .start-menu-entry { background-color: rgba(255, 255, 255, 0.08); }
 
   &.start-menu-popup .popup-menu-content {
     padding: 6px;

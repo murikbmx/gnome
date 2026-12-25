@@ -7,9 +7,12 @@ import Shell from 'gi://Shell';
 import St from 'gi://St';
 import * as Signals from '../misc/signals.js';
 
+import {BlurBackdrop} from './blurBackdrop.js';
 import * as BoxPointer from './boxpointer.js';
 import * as Main from './main.js';
 import * as Params from '../misc/params.js';
+
+const BACKDROP_BLUR_RADIUS = 80;
 
 /** @enum {number} */
 export const Ornament = {
@@ -1015,6 +1018,8 @@ export class PopupMenu extends PopupMenuBase {
         }
 
         this._systemModalOpenedId = 0;
+        this._backdrop = null;
+        this._blurEnabled = false;
         this._openedSubMenu = null;
     }
 
@@ -1085,6 +1090,39 @@ export class PopupMenu extends PopupMenuBase {
         this._boxPointer.updateArrowSide(side);
     }
 
+    /** Makes the menu translucent, and blurs what is below it */
+    enableBlur() {
+        this._blurEnabled = true;
+    }
+
+    _updateBackdrop() {
+        if (!this._blurEnabled)
+            return;
+
+        // The windows are somewhere else in the overview
+        const visible = global.settings.get_boolean('blur-effects') &&
+            !Main.overview.visible && !Main.sessionMode.isLocked;
+
+        if (visible && !this._backdrop) {
+            this._backdrop = new BlurBackdrop({
+                source: global.window_group,
+                blurRadius: BACKDROP_BLUR_RADIUS,
+            });
+            this._boxPointer.setBackdrop(this._backdrop);
+        }
+        if (this._backdrop)
+            this._backdrop.visible = visible;
+
+        if (visible) {
+            this.box.add_style_class_name('blurred');
+            const {scaleFactor} = St.ThemeContext.get_for_stage(global.stage);
+            this._backdrop.cornerRadius = this.box.get_theme_node()
+                .get_border_radius(St.Corner.TOPLEFT) / scaleFactor;
+        } else {
+            this.box.remove_style_class_name('blurred');
+        }
+    }
+
     setSourceAlignment(alignment) {
         this._boxPointer.setSourceAlignment(alignment);
     }
@@ -1103,6 +1141,7 @@ export class PopupMenu extends PopupMenuBase {
 
         this.isOpen = true;
 
+        this._updateBackdrop();
         this._boxPointer.setPosition(this.sourceActor, this._arrowAlignment);
         this._boxPointer.open(animate);
 

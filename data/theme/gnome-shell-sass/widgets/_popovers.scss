@@ -30,6 +30,11 @@ $submenu_bg_color: if($variant == 'light', darken($menu_bg_color, 17%),  lighten
   border-radius: $base_border_radius;
   border: 1px solid $outer_borders_color;
   box-shadow: 0 2px 4px 0 $shadow_color;
+
+  // what is below the menu is blurred
+  &.blurred {
+    background-color: if($variant == 'light', transparentize($bg_color, .25), rgba(36, 36, 38, 0.72));
+  }
 }
 
 // menu items
