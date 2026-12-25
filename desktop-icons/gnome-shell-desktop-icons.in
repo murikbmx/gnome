@@ -1,0 +1,6 @@
+#!@gjs@ -m
+
+import Gio from 'gi://Gio';
+
+Gio.Resource.load('@pkgdatadir@/@id@.src.gresource')._register();
+await import('resource:///org/gnome/Shell/DesktopIcons/js/main.js');

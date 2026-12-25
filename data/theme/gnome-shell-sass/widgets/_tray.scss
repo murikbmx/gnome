@@ -1,0 +1,34 @@
+/* Network speed and tray icons */
+
+.net-speed-label {
+  font-size: 0.85em;
+  text-align: right;
+}
+
+// The popup with the tray icons, as compact as possible
+.popup-menu.tray-overflow-popup { min-width: 0; }
+
+.popup-menu-content.tray-overflow-menu { border-radius: 8px; }
+
+.tray-overflow-grid { padding: 2px; }
+
+.tray-item-button {
+  border-radius: 6px;
+  min-width: 16px;
+  min-height: 16px;
+  padding: 4px;
+
+  &:hover,
+  &:focus { background-color: transparentize($fg_color, .9); }
+  &:active { background-color: transparentize($fg_color, .94); }
+
+  .tray-item-box { spacing: 4px; }
+}
+
+.tray-item-menu .popup-menu-content { border-radius: 8px; }
+
+.tray-tooltip {
+  @extend %tooltip;
+  border-radius: 8px;
+  text-align: left;
+}

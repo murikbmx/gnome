@@ -6,7 +6,15 @@
 }
 
 .datemenu-popover {
-  border-radius: $base_border_radius * 1.5 + $base_padding * 3;
+  border-radius: $base_border_radius;
+
+  .message { border-radius: $base_border_radius !important; }
+}
+
+// time above the date
+.clock.two-line {
+  font-size: 0.85em;
+  text-align: center;
 }
 
 // calendar menu side column
@@ -154,6 +162,7 @@
 .world-clocks-button,
 .weather-button {
   @extend %card;
+  border-radius: $base_border_radius;
 }
 
 // events

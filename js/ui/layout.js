@@ -24,6 +24,8 @@ export const BACKGROUND_FADE_ANIMATION_TIME = 1000;
 const HOT_CORNER_PRESSURE_THRESHOLD = 100; // pixels
 const HOT_CORNER_PRESSURE_TIMEOUT = 1000; // ms
 
+const PANEL_BARRIER_SIZE = 10; // pixels
+
 const SCREEN_TRANSITION_DELAY = 250; // ms
 const SCREEN_TRANSITION_DURATION = 500; // ms
 
@@ -144,6 +146,26 @@ export const MonitorConstraint = GObject.registerClass({
     }
 });
 
+// Keeps the panel box attached to the bottom edge of the primary monitor
+// while the session mode asks for a bottom panel.
+const PanelBoxConstraint = GObject.registerClass(
+class PanelBoxConstraint extends Clutter.Constraint {
+    constructor(layoutManager) {
+        super();
+
+        this._layoutManager = layoutManager;
+    }
+
+    vfunc_update_allocation(actor, actorBox) {
+        const {panelSide, primaryMonitor} = this._layoutManager;
+        if (!primaryMonitor || panelSide !== St.Side.BOTTOM)
+            return;
+
+        actorBox.set_origin(primaryMonitor.x,
+            primaryMonitor.y + primaryMonitor.height - actorBox.get_height());
+    }
+});
+
 class Monitor {
     constructor(index, geometry, geometryScale) {
         this.index = index;
@@ -206,6 +228,8 @@ export const LayoutManager = GObject.registerClass({
 
         this._keyboardIndex = -1;
         this._rightPanelBarrier = null;
+        this._leftPanelBarrier = null;
+        this._sessionPanelStrut = null;
 
         this._inOverview = false;
         this._updateRegionIdle = 0;
@@ -280,6 +304,7 @@ export const LayoutManager = GObject.registerClass({
             affectsStruts: true,
             trackFullscreen: true,
         });
+        this.panelBox.add_constraint(new PanelBoxConstraint(this));
         this.panelBox.connect('notify::allocation',
             this._panelBoxChanged.bind(this));
 
@@ -370,7 +395,14 @@ export const LayoutManager = GObject.registerClass({
         this._updateVisibility();
     }
 
+    // The edge of the primary monitor the panel is attached to
+    get panelSide() {
+        return Main.sessionMode.panel.left.includes('taskbar')
+            ? St.Side.BOTTOM : St.Side.TOP;
+    }
+
     _sessionUpdated() {
+        this._updatePanelSide();
         this._updateVisibility();
         this._queueUpdateRegions();
     }
@@ -579,9 +611,21 @@ export const LayoutManager = GObject.registerClass({
         this.keyboardBox.set_size(this.keyboardMonitor.width, -1);
     }
 
+    _updatePanelSide() {
+        if (this.panelSide === St.Side.BOTTOM)
+            this.panelBox.add_style_class_name('bottom');
+        else
+            this.panelBox.remove_style_class_name('bottom');
+
+        this.panelBox.queue_relayout();
+        this._updatePanelBarrier();
+    }
+
     _updateBoxes() {
         if (!this.primaryMonitor)
             return;
+
+        this._updatePanelSide();
 
         this.panelBox.set_position(this.primaryMonitor.x, this.primaryMonitor.y);
         this.panelBox.set_size(this.primaryMonitor.width, -1);
@@ -604,6 +648,10 @@ export const LayoutManager = GObject.registerClass({
             this._rightPanelBarrier.destroy();
             this._rightPanelBarrier = null;
         }
+        if (this._leftPanelBarrier) {
+            this._leftPanelBarrier.destroy();
+            this._leftPanelBarrier = null;
+        }
     }
 
     _updatePanelBarrier() {
@@ -614,6 +662,27 @@ export const LayoutManager = GObject.registerClass({
 
         if (this.panelBox.height) {
             const primary = this.primaryMonitor;
+
+            if (this.panelSide === St.Side.BOTTOM) {
+                // Only guard the very corners, so that the pointer can still
+                // reach an adjacent monitor next to the panel.
+                const y2 = primary.y + primary.height;
+                const y1 = y2 - Math.min(PANEL_BARRIER_SIZE, this.panelBox.height);
+                const x1 = primary.x;
+                const x2 = primary.x + primary.width;
+
+                this._rightPanelBarrier = new Meta.Barrier({
+                    backend: global.backend,
+                    x1: x2, y1, x2, y2,
+                    directions: Meta.BarrierDirection.NEGATIVE_X,
+                });
+                this._leftPanelBarrier = new Meta.Barrier({
+                    backend: global.backend,
+                    x1, y1, x2: x1, y2,
+                    directions: Meta.BarrierDirection.POSITIVE_X,
+                });
+                return;
+            }
 
             this._rightPanelBarrier = new Meta.Barrier({
                 backend: global.backend,
@@ -1070,6 +1139,20 @@ export const LayoutManager = GObject.registerClass({
             y = Math.round(y);
             w = Math.round(w);
             h = Math.round(h);
+
+            if (actorData.actor === this.panelBox) {
+                // The panel moves to the top while the screen is locked. Keep
+                // reserving its place in the session, so that locking the
+                // screen does not resize the user's windows.
+                if (!Main.sessionMode.isLocked) {
+                    this._sessionPanelStrut = {side: this.panelSide, height: h};
+                } else if (this._sessionPanelStrut) {
+                    const {side: panelSide, height} = this._sessionPanelStrut;
+                    h = height;
+                    y = panelSide === St.Side.BOTTOM
+                        ? monitor.y + monitor.height - h : monitor.y;
+                }
+            }
 
             // Limit struts to the size of the screen
             const x1 = Math.max(x, 0);

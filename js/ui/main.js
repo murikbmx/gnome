@@ -24,6 +24,8 @@ import * as OsdWindow from './osdWindow.js';
 import * as OsdMonitorLabeler from './osdMonitorLabeler.js';
 import * as Overview from './overview.js';
 import * as PadOsd from './padOsd.js';
+import {DesktopIcons} from './desktopIcons.js';
+import {WindowEffects} from './windowEffects.js';
 import * as Panel from './panel.js';
 import * as RunDialog from './runDialog.js';
 import * as WelcomeDialog from './welcomeDialog.js';
@@ -58,6 +60,8 @@ const GNOMESHELL_STARTED_MESSAGE_ID = 'f3ea493c22934e26811cd62abe8e203a';
 export let componentManager = null;
 export let extensionManager = null;
 export let panel = null;
+export let windowEffects = null;
+export let desktopIcons = null;
 export let overview = null;
 export let runDialog = null;
 export let lookingGlass = null;
@@ -117,8 +121,9 @@ function _sessionUpdated() {
     if (sessionMode.isPrimary)
         _loadDefaultStylesheet();
 
+    // POPUP is needed to close the start menu again
     wm.allowKeybinding('overlay-key',
-        Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW);
+        Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW | Shell.ActionMode.POPUP);
 
     wm.allowKeybinding('locate-pointer-key', Shell.ActionMode.ALL);
 
@@ -278,6 +283,11 @@ async function _initializeUI() {
     });
 
     layoutManager.init();
+
+    windowEffects = new WindowEffects();
+    windowEffects.init();
+    desktopIcons = new DesktopIcons();
+    desktopIcons.init();
     overview.init();
 
     new PointerA11yTimeout.PointerA11yTimeout();

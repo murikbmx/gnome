@@ -313,6 +313,7 @@ po_dir = join_paths(meson.current_source_dir(), 'po')
 
 subdir('data')
 subdir('js')
+subdir('desktop-icons')
 subdir('src')
 subdir('po')
 

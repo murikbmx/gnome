@@ -63,6 +63,7 @@
     <file>ui/ctrlAltTab.js</file>
     <file>ui/dash.js</file>
     <file>ui/dateMenu.js</file>
+    <file>ui/desktopIcons.js</file>
     <file>ui/dialog.js</file>
     <file>ui/dnd.js</file>
     <file>ui/endSessionDialog.js</file>
@@ -96,6 +97,18 @@
     <file>ui/padOsd.js</file>
     <file>ui/pageIndicators.js</file>
     <file>ui/panel.js</file>
+    <file>ui/showDesktopButton.js</file>
+    <file>ui/startMenu.js</file>
+    <file>ui/startMenu/grid.js</file>
+    <file>ui/startMenu/items.js</file>
+    <file>ui/startMenu/menus.js</file>
+    <file>ui/startMenu/pinnedApps.js</file>
+    <file>ui/startMenu/search.js</file>
+    <file>ui/startMenu/view.js</file>
+    <file>ui/taskbar.js</file>
+    <file>ui/windowEffects.js</file>
+    <file>ui/windowEffects/wobblyEffect.js</file>
+    <file>ui/windowEffects/wobblyModel.js</file>
     <file>ui/panelMenu.js</file>
     <file>ui/pointerA11yTimeout.js</file>
     <file>ui/pointerWatcher.js</file>
@@ -139,6 +152,8 @@
     <file>ui/components/polkitAgent.js</file>
 
     <file>ui/status/accessibility.js</file>
+    <file>ui/status/netSpeed.js</file>
+    <file>ui/status/trayOverflow.js</file>
     <file>ui/status/autoRotate.js</file>
     <file>ui/status/backgroundApps.js</file>
     <file>ui/status/backlight.js</file>
@@ -146,7 +161,6 @@
     <file>ui/status/brightness.js</file>
     <file>ui/status/camera.js</file>
     <file>ui/status/darkMode.js</file>
-    <file>ui/status/doNotDisturb.js</file>
     <file>ui/status/dwellClick.js</file>
     <file>ui/status/keyboard.js</file>
     <file>ui/status/location.js</file>
@@ -155,6 +169,12 @@
     <file>ui/status/powerProfiles.js</file>
     <file>ui/status/remoteAccess.js</file>
     <file>ui/status/rfkill.js</file>
+    <file>ui/status/screenshot.js</file>
+    <file>ui/status/statusNotifier/buttons.js</file>
+    <file>ui/status/statusNotifier/dbusMenu.js</file>
+    <file>ui/status/statusNotifier/icon.js</file>
+    <file>ui/status/statusNotifier/item.js</file>
+    <file>ui/status/statusNotifier/watcher.js</file>
     <file>ui/status/system.js</file>
     <file>ui/status/thunderbolt.js</file>
     <file>ui/status/volume.js</file>

@@ -1077,6 +1077,14 @@ export class PopupMenu extends PopupMenuBase {
         this._boxPointer.setArrowOrigin(origin);
     }
 
+    setArrowSide(side) {
+        if (this._arrowSide === side)
+            return;
+
+        this._arrowSide = side;
+        this._boxPointer.updateArrowSide(side);
+    }
+
     setSourceAlignment(alignment) {
         this._boxPointer.setSourceAlignment(alignment);
     }

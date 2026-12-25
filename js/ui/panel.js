@@ -4,6 +4,8 @@ import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 import Graphene from 'gi://Graphene';
 import Meta from 'gi://Meta';
+import Mtk from 'gi://Mtk';
+import Shell from 'gi://Shell';
 import St from 'gi://St';
 
 import * as Config from '../misc/config.js';
@@ -25,7 +27,7 @@ import * as SystemStatus from './status/system.js';
 import * as LocationStatus from './status/location.js';
 import * as NightLightStatus from './status/nightLight.js';
 import * as DarkModeStatus from './status/darkMode.js';
-import * as DoNotDisturb from './status/doNotDisturb.js';
+import * as ScreenshotStatus from './status/screenshot.js';
 import * as BacklightStatus from './status/backlight.js';
 import * as ThunderboltStatus from './status/thunderbolt.js';
 import * as AutoRotateStatus from './status/autoRotate.js';
@@ -34,12 +36,20 @@ import * as BackgroundAppsStatus from './status/backgroundApps.js';
 import {DateMenuButton} from './dateMenu.js';
 import {ATIndicator} from './status/accessibility.js';
 import {InputSourceIndicator} from './status/keyboard.js';
+import {NetSpeedIndicator} from './status/netSpeed.js';
+import {TrayOverflowIndicator} from './status/trayOverflow.js';
+import {StartMenuButton} from './startMenu.js';
+import {TaskbarButton} from './taskbar.js';
+import {ShowDesktopButton} from './showDesktopButton.js';
 import {DwellClickIndicator} from './status/dwellClick.js';
 import {ScreenRecordingIndicator, ScreenSharingIndicator} from './status/remoteAccess.js';
 
 const BUTTON_DND_ACTIVATION_TIMEOUT = 250;
 
 const N_QUICK_SETTINGS_COLUMNS = 2;
+
+const PROXIMITY_DISTANCE = 20;
+const PROXIMITY_UPDATE_INTERVAL = 200;
 
 const INACTIVE_WORKSPACE_DOT_SCALE = 0.75;
 
@@ -328,7 +338,7 @@ class QuickSettings extends PanelMenu.Button {
         this._thunderbolt = new ThunderboltStatus.Indicator();
         this._nightLight = new NightLightStatus.Indicator();
         this._darkMode = new DarkModeStatus.Indicator();
-        this._doNotDisturb = new DoNotDisturb.Indicator();
+        this._screenshot = new ScreenshotStatus.Indicator();
         this._backlight = new BacklightStatus.Indicator();
         this._powerProfiles = new PowerProfileStatus.Indicator();
         this._rfkill = new RFKillStatus.Indicator();
@@ -350,7 +360,6 @@ class QuickSettings extends PanelMenu.Button {
         if (this._network)
             this._indicators.add_child(this._network);
         this._indicators.add_child(this._darkMode);
-        this._indicators.add_child(this._doNotDisturb);
         this._indicators.add_child(this._backlight);
         if (this._bluetooth)
             this._indicators.add_child(this._bluetooth);
@@ -358,7 +367,6 @@ class QuickSettings extends PanelMenu.Button {
         this._indicators.add_child(this._autoRotate);
         this._indicators.add_child(this._volumeOutput);
         this._indicators.add_child(this._unsafeMode);
-        this._indicators.add_child(this._powerProfiles);
         this._indicators.add_child(this._system);
 
         // add our quick settings items before any external ones
@@ -383,7 +391,7 @@ class QuickSettings extends PanelMenu.Button {
         this._addItemsBefore(this._powerProfiles.quickSettingsItems, sibling);
         this._addItemsBefore(this._nightLight.quickSettingsItems, sibling);
         this._addItemsBefore(this._darkMode.quickSettingsItems, sibling);
-        this._addItemsBefore(this._doNotDisturb.quickSettingsItems, sibling);
+        this._addItemsBefore(this._screenshot.quickSettingsItems, sibling);
         this._addItemsBefore(this._backlight.quickSettingsItems, sibling);
         this._addItemsBefore(this._rfkill.quickSettingsItems, sibling);
         this._addItemsBefore(this._autoRotate.quickSettingsItems, sibling);
@@ -425,7 +433,191 @@ const PANEL_ITEM_IMPLEMENTATIONS = {
     'dwellClick': DwellClickIndicator,
     'screenRecording': ScreenRecordingIndicator,
     'screenSharing': ScreenSharingIndicator,
+    'startMenu': StartMenuButton,
+    'taskbar': TaskbarButton,
+    'netSpeed': NetSpeedIndicator,
+    'trayOverflow': TrayOverflowIndicator,
+    'showDesktop': ShowDesktopButton,
 };
+
+// Tells whether any window of the active workspace is close to the panel.
+// Adapted from proximity.js of the Dash to Panel extension
+// (https://github.com/home-sweet-gnome/dash-to-panel), GPL-2.0-or-later.
+class PanelProximity {
+    constructor(panel, callback) {
+        this._panel = panel;
+        this._callback = callback;
+        this._near = false;
+        this._enabled = false;
+        this._timeoutId = 0;
+        this._updatePending = false;
+        this._focusActor = null;
+
+        panel.connect('destroy', () => {
+            this._callback = () => {};
+            this.disable();
+        });
+    }
+
+    enable() {
+        if (this._enabled)
+            return;
+        this._enabled = true;
+
+        global.window_manager.connectObject(
+            'switch-workspace', () => this._queueUpdate(), this);
+        global.display.connectObject(
+            'restacked', () => this._queueUpdate(),
+            'notify::focus-window', () => this._onFocusChanged(),
+            'workareas-changed', () => this._queueUpdate(),
+            this);
+        Main.overview.connectObject('hidden', () => this._queueUpdate(), this);
+
+        this._onFocusChanged();
+    }
+
+    disable() {
+        if (!this._enabled)
+            return;
+        this._enabled = false;
+
+        global.window_manager.disconnectObject(this);
+        global.display.disconnectObject(this);
+        Main.overview.disconnectObject(this);
+        this._focusActor?.disconnectObject(this);
+        this._focusActor = null;
+
+        if (this._timeoutId)
+            GLib.source_remove(this._timeoutId);
+        this._timeoutId = 0;
+        this._updatePending = false;
+
+        if (this._near) {
+            this._near = false;
+            this._callback(false);
+        }
+    }
+
+    _onFocusChanged() {
+        this._focusActor?.disconnectObject(this);
+        this._focusActor = global.display.focus_window?.get_compositor_private() ?? null;
+        this._focusActor?.connectObject(
+            'notify::allocation', () => this._queueUpdate(),
+            'destroy', () => (this._focusActor = null),
+            this);
+
+        this._queueUpdate();
+    }
+
+    _queueUpdate() {
+        if (this._timeoutId) {
+            this._updatePending = true;
+            return;
+        }
+
+        this._update();
+
+        this._timeoutId = GLib.timeout_add_once(GLib.PRIORITY_DEFAULT, PROXIMITY_UPDATE_INTERVAL, () => {
+            this._timeoutId = 0;
+            if (this._updatePending) {
+                this._updatePending = false;
+                this._queueUpdate();
+            }
+        });
+        GLib.Source.set_name_by_id(this._timeoutId, '[gnome-shell] PanelProximity');
+    }
+
+    _update() {
+        const near = this._isWindowNear();
+        if (near === this._near)
+            return;
+
+        this._near = near;
+        this._callback(near);
+    }
+
+    _isWindowNear() {
+        const {primaryMonitor: monitor, panelBox} = Main.layoutManager;
+        if (!monitor)
+            return false;
+
+        const {scaleFactor} = St.ThemeContext.get_for_stage(global.stage);
+        const distance = PROXIMITY_DISTANCE * scaleFactor;
+        const height = Math.round(panelBox.height) + distance;
+        const rect = new Mtk.Rectangle({
+            x: monitor.x,
+            y: monitor.y + monitor.height - height,
+            width: monitor.width,
+            height,
+        });
+
+        const workspace = global.workspace_manager.get_active_workspace();
+        return workspace.list_windows().some(window => {
+            const type = window.get_window_type();
+            if (window.minimized ||
+                type === Meta.WindowType.DESKTOP ||
+                type > Meta.WindowType.SPLASHSCREEN)
+                return false;
+
+            const [overlap] = window.get_frame_rect().intersect(rect);
+            return overlap;
+        });
+    }
+}
+
+class PanelContextMenu extends PopupMenu.PopupMenu {
+    constructor(panel) {
+        super(Main.layoutManager.dummyCursor, 0, St.Side.BOTTOM);
+
+        this._panel = panel;
+        this.actor.add_style_class_name('panel-context-menu');
+
+        this._addAppItem(_('Terminal'),
+            ['org.gnome.Terminal.desktop', 'org.gnome.Console.desktop', 'org.gnome.Ptyxis.desktop']);
+        this._addAppItem(_('System Monitor'), ['org.gnome.SystemMonitor.desktop']);
+        this._addAppItem(_('Files'), ['org.gnome.Nautilus.desktop']);
+        this.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+        this._addAppItem(_('Settings'), ['org.gnome.Settings.desktop']);
+        this.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+        this._showDesktopItem = this.addAction(_('Show Desktop'),
+            () => this._panel.statusArea.showDesktop?.toggleDesktop());
+
+        Main.uiGroup.add_child(this.actor);
+        this.actor.hide();
+    }
+
+    _addAppItem(title, appIds) {
+        const item = this.addAction(title, () => {
+            const app = this._lookupApp(appIds);
+            if (app?.can_open_new_window() && app.state === Shell.AppState.RUNNING)
+                app.open_new_window(-1);
+            else
+                app?.activate();
+            Main.overview.hide();
+        });
+        this.connect('open-state-changed', (menu, open) => {
+            if (open)
+                item.visible = this._lookupApp(appIds) !== null;
+        });
+    }
+
+    _lookupApp(appIds) {
+        const appSystem = Shell.AppSystem.get_default();
+        for (const id of appIds) {
+            const app = appSystem.lookup_app(id);
+            if (app)
+                return app;
+        }
+        return null;
+    }
+
+    openAt(x, y) {
+        this._showDesktopItem.label.text = this._panel.statusArea.showDesktop?.canRestore
+            ? _('Restore Windows') : _('Show Desktop');
+        Main.layoutManager.setDummyCursorGeometry(x, y, 0, 0);
+        this.open();
+    }
+}
 
 export const Panel = GObject.registerClass(
 class Panel extends St.Widget {
@@ -441,7 +633,17 @@ class Panel extends St.Widget {
 
         this.statusArea = {};
 
+        this._delegate = this;
+
         this.menuManager = new PopupMenu.PopupMenuManager(this);
+
+        this._contextMenu = null;
+        this._proximity = new PanelProximity(this, near => {
+            if (near)
+                this.add_style_class_name('window-near');
+            else
+                this.remove_style_class_name('window-near');
+        });
 
         this._leftBox = new St.BoxLayout({name: 'panelLeft'});
         this.add_child(this._leftBox);
@@ -452,11 +654,21 @@ class Panel extends St.Widget {
 
         this._clickGesture = new Clutter.ClickGesture({
             recognize_on_press: true,
+            required_button: Clutter.BUTTON_PRIMARY,
         });
         this._clickGesture.connect(
             'recognize', this._onWindowDragGestureRecognize.bind(this));
         this.add_action_full(
             'window-drag', Clutter.EventPhase.TARGET, this._clickGesture);
+
+        this._contextMenuGesture = new Clutter.ClickGesture({
+            recognize_on_press: true,
+            required_button: Clutter.BUTTON_SECONDARY,
+        });
+        this._contextMenuGesture.connect(
+            'recognize', () => this._openContextMenu());
+        this.add_action_full(
+            'context-menu', Clutter.EventPhase.TARGET, this._contextMenuGesture);
 
         Main.overview.connectObject('showing',
             () => this.add_style_pseudo_class('overview'),
@@ -489,8 +701,40 @@ class Panel extends St.Widget {
         return [0,  0];
     }
 
+    // The end box always gets the space it asks for, the start box (which
+    // holds the taskbar) shrinks when there is not enough room for both.
+    _allocateBottomPanel(box) {
+        const [allocWidth, allocHeight] = box.get_size();
+        const rtl = this.get_text_direction() === Clutter.TextDirection.RTL;
+
+        const allocateBox = (actor, start, end) => {
+            const childBox = new Clutter.ActorBox();
+            childBox.x1 = rtl ? allocWidth - end : start;
+            childBox.x2 = rtl ? allocWidth - start : end;
+            childBox.y1 = 0;
+            childBox.y2 = allocHeight;
+            actor.allocate(childBox);
+        };
+
+        const [, leftWidth] = this._leftBox.get_preferred_width(-1);
+        const [, centerWidth] = this._centerBox.get_preferred_width(-1);
+        const [, rightWidth] = this._rightBox.get_preferred_width(-1);
+
+        const rightStart = Math.max(allocWidth - rightWidth, 0);
+        const centerStart = Math.max(rightStart - centerWidth, 0);
+
+        allocateBox(this._leftBox, 0, Math.min(leftWidth, centerStart));
+        allocateBox(this._centerBox, centerStart, rightStart);
+        allocateBox(this._rightBox, rightStart, allocWidth);
+    }
+
     vfunc_allocate(box) {
         this.set_allocation(box);
+
+        if (Main.layoutManager.panelSide === St.Side.BOTTOM) {
+            this._allocateBottomPanel(box);
+            return;
+        }
 
         const allocWidth = box.x2 - box.x1;
         const allocHeight = box.y2 - box.y1;
@@ -577,6 +821,49 @@ class Panel extends St.Widget {
         return super.vfunc_key_press_event(event);
     }
 
+    _openContextMenu() {
+        if (Main.modalCount > 0 ||
+            Main.layoutManager.panelSide !== St.Side.BOTTOM)
+            return;
+
+        if (!this._contextMenu) {
+            this._contextMenu = new PanelContextMenu(this);
+            this.menuManager.addMenu(this._contextMenu);
+        }
+
+        const {x, y} = this._contextMenuGesture.get_coords_abs();
+        this._contextMenu.openAt(x, y);
+    }
+
+    // Whether x is in the free space next to the taskbar
+    _isAfterTaskbar(x) {
+        const {taskbar} = this.statusArea;
+        if (!taskbar || Main.layoutManager.panelSide !== St.Side.BOTTOM)
+            return false;
+
+        return this.get_text_direction() === Clutter.TextDirection.RTL
+            ? x > this._centerBox.allocation.x2 && x < this._leftBox.allocation.x1
+            : x > this._leftBox.allocation.x2 && x < this._centerBox.allocation.x1;
+    }
+
+    handleDragOver(source, _actor, x, _y, _time) {
+        if (source === Main.xdndHandler) {
+            // Let files be dragged to a window that is not visible
+            if (Main.layoutManager.panelSide === St.Side.BOTTOM &&
+                Main.overview.shouldToggleByCornerOrButton())
+                Main.overview.show();
+        } else if (this._isAfterTaskbar(x)) {
+            return this.statusArea.taskbar.handleDragOverEnd(source);
+        }
+
+        return DND.DragMotionResult.CONTINUE;
+    }
+
+    acceptDrop(source, _actor, x, _y, _time) {
+        return this._isAfterTaskbar(x) &&
+            this.statusArea.taskbar.acceptDrop(source);
+    }
+
     _toggleMenu(indicator) {
         if (!indicator || !indicator.mapped)
             return; // menu not supported by current session mode
@@ -637,6 +924,7 @@ class Panel extends St.Widget {
         this._updateBox(panel.left, this._leftBox);
         this._updateBox(panel.center, this._centerBox);
         this._updateBox(panel.right, this._rightBox);
+        this._updateSide();
 
         if (panel.left.includes('dateMenu'))
             Main.messageTray.bannerAlignment = Clutter.ActorAlign.START;
@@ -652,6 +940,28 @@ class Panel extends St.Widget {
         this._sessionStyle = Main.sessionMode.panelStyle;
         if (this._sessionStyle)
             this.add_style_class_name(this._sessionStyle);
+    }
+
+    _updateSide() {
+        const {panelSide} = Main.layoutManager;
+
+        if (panelSide === St.Side.BOTTOM) {
+            this.add_style_class_name('bottom');
+            this._proximity.enable();
+        } else {
+            this.remove_style_class_name('bottom');
+            this._proximity.disable();
+            this._contextMenu?.close({animate: false});
+        }
+
+        for (const role in this.statusArea)
+            this._updateMenuSide(this.statusArea[role].menu);
+        this.queue_relayout();
+    }
+
+    _updateMenuSide(menu) {
+        if (menu instanceof PopupMenu.PopupMenu)
+            menu.setArrowSide(Main.layoutManager.panelSide);
     }
 
     _hideIndicators() {
@@ -733,6 +1043,7 @@ class Panel extends St.Widget {
             return;
 
         this.menuManager.addMenu(indicator.menu);
+        this._updateMenuSide(indicator.menu);
 
         indicator.menu._openChangedConnected = true;
         indicator.menu.connectObject('open-state-changed',

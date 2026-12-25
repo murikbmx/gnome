@@ -1,0 +1,251 @@
+/* Start Menu */
+
+$start_menu_bg_color: rgba(48, 48, 49, 0.98);
+$start_menu_fg_color: rgb(223, 223, 223);
+$start_menu_dim_fg_color: rgba(223, 223, 223, 0.6);
+$start_menu_border_color: rgb(60, 60, 60);
+$start_menu_separator_color: rgba(255, 255, 255, 0.1);
+$start_menu_hover_bg_color: rgb(21, 83, 158);
+$start_menu_active_bg_color: rgb(25, 98, 163);
+$start_menu_selected_fg_color: rgb(255, 255, 255);
+$start_menu_radius: 8px;
+
+// the button in the panel
+#panel .panel-button.start-menu-button {
+  -natural-hpadding: $base_padding * 2;
+  -minimum-hpadding: $base_padding;
+
+  &, &:hover, &:focus, &:active, &:active:hover {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .start-menu-button-icon {
+    icon-size: 35px;
+  }
+}
+
+@mixin start_menu_item_states() {
+  &:hover, &:focus {
+    color: $start_menu_selected_fg_color;
+    background-color: $start_menu_hover_bg_color;
+  }
+
+  &:active, &:selected {
+    color: $start_menu_selected_fg_color;
+    background-color: $start_menu_active_bg_color;
+  }
+}
+
+// the menu and its context menus
+.start-menu {
+  -arrow-rise: 8px;
+  font-size: 10pt;
+  color: $start_menu_fg_color;
+
+  .popup-menu-content {
+    padding: 6px 0 0 0;
+    color: $start_menu_fg_color;
+    background-color: $start_menu_bg_color;
+    border: 1px solid $start_menu_border_color;
+    border-radius: $start_menu_radius;
+  }
+
+  .popup-menu-item {
+    color: $start_menu_fg_color;
+    background-color: transparent;
+    @include start_menu_item_states();
+  }
+
+  .popup-separator-menu-item .popup-separator-menu-item-separator {
+    background-color: $start_menu_separator_color;
+  }
+
+  &.start-menu-popup .popup-menu-content {
+    padding: 6px;
+  }
+}
+
+.start-menu-section-header StLabel {
+  font-weight: bold;
+}
+
+.start-menu-view {
+  width: 650px;
+}
+
+.start-menu-entry {
+  margin: 5px 15px 10px 15px;
+  padding: 7px 9px;
+  min-height: 0;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  font-size: 10pt;
+  color: $start_menu_fg_color;
+  background-color: rgba(73, 73, 75, 0.4);
+
+  &:hover { background-color: rgba(86, 86, 88, 0.4); }
+
+  &:focus {
+    background-color: rgba(98, 98, 101, 0.4);
+    box-shadow: inset 0 0 0 2px $start_menu_active_bg_color !important;
+  }
+
+  StLabel.hint-text { color: $start_menu_dim_fg_color; }
+}
+
+.start-menu-navigation-row {
+  padding: 0 20px 10px 25px;
+}
+
+.start-menu-title {
+  font-weight: bold;
+}
+
+.start-menu-page {
+  padding: 0 6px 10px 6px;
+}
+
+StScrollView.start-menu-scroll-view {
+  &.small-vfade { -st-vfade-offset: 44px; }
+}
+
+.start-menu-item {
+  color: $start_menu_fg_color;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: $menuitem_border_radius;
+  padding: 5px 11px;
+  font-weight: normal;
+  transition-duration: 100ms;
+
+  // items are focused on hover
+  &:focus {
+    color: $start_menu_selected_fg_color;
+    background-color: $start_menu_hover_bg_color;
+  }
+
+  &:active, &:selected {
+    color: $start_menu_selected_fg_color;
+    background-color: $start_menu_active_bg_color;
+  }
+
+  .start-menu-item-box { spacing: 6px; }
+
+  // pinned apps and app search results
+  &.grid {
+    width: 97px;
+    height: 80px;
+    padding: 6px 5px;
+    border-width: 0;
+
+    .start-menu-item-box { spacing: 0; }
+    .start-menu-item-label { text-align: center; }
+  }
+
+  // shortcuts
+  &.shortcut {
+    padding: 8px;
+    -st-icon-style: symbolic;
+  }
+
+  // buttons for switching pages
+  &.navigation {
+    min-height: 28px;
+    padding: 0 8px;
+  }
+
+  &.provider-header {
+    font-weight: bold;
+  }
+}
+
+.start-menu-item-description {
+  font-weight: lighter;
+}
+
+.start-menu-new-indicator {
+  font-size: small;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 0 10px;
+}
+
+// letters in the list of all apps
+.start-menu-letter-header {
+  margin: 6px 0;
+  padding: 5px 15px;
+  font-weight: bold;
+  color: $start_menu_fg_color;
+
+  .start-menu-letter-box { spacing: 16px; }
+}
+
+.start-menu-separator {
+  height: 1px;
+  background-color: $start_menu_separator_color;
+}
+
+// dialog for jumping to a letter
+.start-menu-letters {
+  min-width: 0;
+
+  .popup-menu-content { padding: 12px !important; }
+}
+
+.start-menu-letters-grid {
+  spacing-rows: 6px;
+  spacing-columns: 6px;
+}
+
+.start-menu-letter-button {
+  width: 36px;
+  height: 36px;
+  font-weight: bold;
+  color: $start_menu_fg_color;
+  background-color: $start_menu_bg_color;
+  border-radius: 8px;
+
+  @include start_menu_item_states();
+}
+
+// search
+.start-menu-list-results { margin-top: 8px; spacing: 5px; }
+.start-menu-list { spacing: 5px; }
+
+.start-menu-search-status {
+  padding: 12px 0;
+  spacing: 12px;
+}
+
+.start-menu-search-status-title {
+  font-size: 14pt;
+  font-weight: 800;
+}
+
+.start-menu-footer {
+  padding: 12px 25px;
+  background-color: rgba(10, 10, 15, 0.1);
+  border-top: 1px solid rgba(186, 196, 201, 0.2);
+  border-radius: 0 0 $start_menu_radius $start_menu_radius;
+}
+
+.start-menu-shortcuts { spacing: 10px; }
+
+.start-menu-avatar.user-icon {
+  icon-size: 32px;
+  border-radius: $forced_circular_radius;
+
+  StIcon { padding: 5px; }
+}
+
+.start-menu-tooltip {
+  max-width: 400px;
+  padding: 4px 10px;
+  font-size: 10pt;
+  color: $start_menu_fg_color;
+  background-color: rgb(16, 16, 17);
+  border: 1px solid rgb(66, 66, 66);
+  border-radius: $forced_circular_radius;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1);
+}
