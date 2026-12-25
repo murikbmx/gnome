@@ -98,6 +98,7 @@ export class RenamePopover extends Gtk.Popover {
      */
     constructor(item, onLeft, callback) {
         super({
+            has_arrow: false,
             position: onLeft ? Gtk.PositionType.LEFT : Gtk.PositionType.RIGHT,
         });
 

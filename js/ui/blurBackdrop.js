@@ -30,24 +30,35 @@ class RoundedCornersEffect extends Clutter.ShaderEffect {
     }
 });
 
+// Unlike get_transformed_position(), this doesn't include animations
+function getStagePosition(actor) {
+    let x = 0, y = 0;
+    for (; actor && actor !== global.stage; actor = actor.get_parent()) {
+        const box = actor.get_allocation_box();
+        x += box.x1;
+        y += box.y1;
+    }
+    return [x, y];
+}
+
 /**
  * A blurred copy of what is below an actor, with rounded corners.
  *
  * Shell.BlurMode.BACKGROUND can't be used for actors that are drawn to a
  * buffer of their own first, like menus and the panel, as there is nothing
- * below them in there. This blurs a clone of the part of `source` that is at
- * the same place instead. The result is cached until the source changes.
+ * below them in there. This blurs clones of the parts of `sources` that are at
+ * the same place instead. The result is cached until a source changes.
  */
 export const BlurBackdrop = GObject.registerClass(
 class BlurBackdrop extends Clutter.Actor {
     /**
      * @param {object} params
-     * @param {Clutter.Actor} params.source - what is below, at the origin of the stage
+     * @param {Clutter.Actor[]} params.sources - what is below, from bottom to top
      * @param {number} params.blurRadius
      * @param {number} params.cornerRadius - in logical pixels
      * @param {string?} params.tintClass - style class of a layer above the blur
      */
-    constructor({source, blurRadius, cornerRadius = 0, tintClass = null}) {
+    constructor({sources, blurRadius, cornerRadius = 0, tintClass = null}) {
         super({clip_to_allocation: true});
 
         this._blurRadius = blurRadius;
@@ -58,8 +69,7 @@ class BlurBackdrop extends Clutter.Actor {
             clip_to_allocation: true,
             effect: this._blur,
         });
-        this._clone = new Clutter.Clone({source});
-        this._content.add_child(this._clone);
+        sources.forEach(source => this._content.add_child(new Clutter.Clone({source})));
         this.add_child(this._content);
 
         this._tint = null;
@@ -99,7 +109,8 @@ class BlurBackdrop extends Clutter.Actor {
         childBox.set_size(width, height);
         this._content.allocate(childBox);
         this._tint?.allocate(childBox);
-        this._clone.allocate_preferred_size(0, 0);
+        for (const clone of this._content)
+            clone.allocate_preferred_size(0, 0);
         this.updateOffset();
     }
 
@@ -108,12 +119,10 @@ class BlurBackdrop extends Clutter.Actor {
      * account, so the blurred copy moves along with the parent in these.
      */
     updateOffset() {
-        let x = 0, y = 0;
-        for (let actor = this; actor && actor !== global.stage; actor = actor.get_parent()) {
-            const box = actor.get_allocation_box();
-            x += box.x1;
-            y += box.y1;
+        const [x, y] = getStagePosition(this);
+        for (const clone of this._content) {
+            const [sourceX, sourceY] = clone.source ? getStagePosition(clone.source) : [0, 0];
+            clone.set_translation(sourceX - x, sourceY - y, 0);
         }
-        this._clone.set_translation(-x, -y, 0);
     }
 });

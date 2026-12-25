@@ -11,6 +11,7 @@ export class WindowMenu extends PopupMenu.PopupMenu {
         super(sourceActor, 0, St.Side.TOP);
 
         this.actor.add_style_class_name('window-menu');
+        this.enableBlur();
 
         Main.layoutManager.uiGroup.add_child(this.actor);
         this.actor.hide();
