@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 35 35">
+  <defs>
+    <linearGradient id="a" x1="5" y1="5" x2="17" y2="17" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#47cdfd"/><stop offset="1" stop-color="#1fa3e8"/></linearGradient>
+    <linearGradient id="b" x1="18" y1="5" x2="30" y2="17" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0ba9e9"/><stop offset="1" stop-color="#0983da"/></linearGradient>
+    <linearGradient id="c" x1="5" y1="18" x2="17" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#219fea"/><stop offset="1" stop-color="#0379d4"/></linearGradient>
+    <linearGradient id="d" x1="18" y1="18" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0c87dc"/><stop offset="1" stop-color="#0379d4"/></linearGradient>
+  </defs>
+  <path fill="url(#a)" d="M6.5 5H17v12H5V6.500A1.500 1.500 0 0 1 6.500 5z"/>
+  <path fill="url(#b)" d="M18 5h10.500A1.500 1.500 0 0 1 30 6.500V17H18z"/>
+  <path fill="url(#c)" d="M5 18h12v12H6.500A1.500 1.500 0 0 1 5 28.500z"/>
+  <path fill="url(#d)" d="M18 18h12v10.500a1.500 1.500 0 0 1-1.500 1.500H18z"/>
+</svg>
