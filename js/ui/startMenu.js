@@ -102,7 +102,7 @@ class StartMenuButton extends PanelMenu.Button {
         this.add_style_class_name('start-menu-button');
         this.add_child(new St.Icon({
             style_class: 'start-menu-button-icon',
-            icon_name: 'start-menu-symbolic',
+            icon_name: 'start-menu',
             y_align: Clutter.ActorAlign.CENTER,
         }));
 
