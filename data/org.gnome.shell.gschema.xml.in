@@ -70,6 +70,38 @@
         will be displayed in the favorites area.
       </description>
     </key>
+    <key name="start-menu-pinned-apps" type="as">
+      <default>
+        [
+          'org.gnome.Settings.desktop',
+          'org.gnome.Nautilus.desktop',
+          'firefox-esr.desktop',
+          'google-chrome.desktop',
+          'org.qbittorrent.qBittorrent.desktop',
+          'org.telegram.desktop._b1c0209157b4d59bf48aa60a24441df2.desktop',
+          'org.gnome.Terminal.desktop',
+          'org.gnome.TextEditor.desktop',
+          'org.gnome.Calculator.desktop',
+          'libreoffice-startcenter.desktop',
+          'org.gnome.Software.desktop',
+          'com.mattjakeman.ExtensionManager.desktop',
+          'backup-sync-BackupSync.desktop'
+        ]
+      </default>
+      <summary>List of desktop file IDs pinned to the start menu</summary>
+      <description>
+        The applications corresponding to these identifiers will be displayed
+        on the first page of the start menu. Applications that are not
+        installed are skipped.
+      </description>
+    </key>
+    <key name="start-menu-new-apps" type="as">
+      <default>[]</default>
+      <summary>List of desktop file IDs marked as new in the start menu</summary>
+      <description>
+        Applications that were installed, but not used from the start menu yet.
+      </description>
+    </key>
     <key name="command-history" type="as">
       <default>[]</default>
       <summary>History for command (Alt-F2) dialog</summary>
