@@ -18,9 +18,14 @@ import Meta from 'gi://Meta';
 import St from 'gi://St';
 
 import * as Config from '../misc/config.js';
+import {BlurBackdrop} from './blurBackdrop.js';
 import * as Main from './main.js';
 
 Gio._promisify(Gio.OutputStream.prototype, 'write_all_async');
+
+const MENU_BLUR_RADIUS = 80;
+// The same as in desktop-icons/stylesheet.css
+const MENU_CORNER_RADIUS = 8;
 
 const MIN_RESTART_DELAY = 1000;
 const MAX_RESTART_DELAY = 60000;
@@ -218,6 +223,13 @@ export class DesktopIcons {
         if (!this._client?.owns_window(window))
             return;
 
+        // The type and the parent of a popup aren't known before it is shown
+        window.connectObject('shown', () => {
+            if (window.get_window_type() === Meta.WindowType.DROPDOWN_MENU &&
+                this._windows.has(window.get_transient_for()))
+                this._addMenuBackdrop(window);
+        }, this);
+
         // The program has dialogs as well. The title is what tells its desktop
         // windows from those, it is set after the window has been created but
         // before it is shown.
@@ -227,6 +239,36 @@ export class DesktopIcons {
                     window.disconnect(id);
             });
         }
+    }
+
+    // The menus are windows of the program, that are translucent when the
+    // setting is enabled
+    _addMenuBackdrop(window) {
+        const actor = window.get_compositor_private();
+        if (!actor || !global.settings.get_boolean('blur-effects'))
+            return;
+
+        const backdrop = new BlurBackdrop({
+            // The menu is in the window group as well, so that can't be used
+            sources: global.window_group.get_children().filter(a => a !== actor && a.visible),
+            blurRadius: MENU_BLUR_RADIUS,
+            cornerRadius: MENU_CORNER_RADIUS,
+        });
+        actor.insert_child_at_index(backdrop, 0);
+
+        const update = () => {
+            const frame = window.get_frame_rect();
+            const buffer = window.get_buffer_rect();
+            backdrop.set_position(frame.x - buffer.x, frame.y - buffer.y);
+            backdrop.set_size(frame.width, frame.height);
+            backdrop.updateOffset();
+        };
+        window.connectObject(
+            'size-changed', update,
+            'position-changed', update, backdrop);
+        actor.connectObject('notify::allocation',
+            () => backdrop.updateOffset(), backdrop);
+        update();
     }
 
     _adoptWindow(window) {

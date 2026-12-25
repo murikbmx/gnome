@@ -61,6 +61,7 @@ export class DesktopManager {
     constructor() {
         this.desktopDir = getDesktopDir();
         this.settings = new Gio.Settings({schema_id: SETTINGS_SCHEMA});
+        this.shellSettings = new Gio.Settings({schema_id: 'org.gnome.shell'});
         this._nautilusSettings = getOptionalSettings(NAUTILUS_SCHEMA);
         this._fileChooserSettings = getOptionalSettings(FILE_CHOOSER_SCHEMA);
 

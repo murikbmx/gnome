@@ -76,6 +76,7 @@ export class PowerMenu extends PopupMenu.PopupMenu {
         super(sourceActor, 0.5, St.Side.BOTTOM);
 
         this.actor.add_style_class_name('start-menu start-menu-popup');
+        this.enableBlur();
         Main.uiGroup.add_child(this.actor);
         this.actor.hide();
 
@@ -184,6 +185,7 @@ export class StartAppMenu extends AppMenu {
         this._pinnedApps = pinnedApps;
 
         this.actor.add_style_class_name('start-menu start-menu-popup');
+        this.enableBlur();
         Main.uiGroup.add_child(this.actor);
         this.actor.hide();
 
@@ -299,6 +301,7 @@ export class FileMenu extends PopupMenu.PopupMenu {
         super(sourceActor, 0.5, St.Side.TOP);
 
         this.actor.add_style_class_name('app-menu start-menu start-menu-popup');
+        this.enableBlur();
         Main.uiGroup.add_child(this.actor);
         this.actor.hide();
 

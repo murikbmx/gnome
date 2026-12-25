@@ -136,6 +136,17 @@ export class DesktopWindow extends Gtk.Window {
         this._manager = manager;
         this._items = [];
 
+        // The shell blurs what is below the menus
+        const updateBlur = () => {
+            if (manager.shellSettings.get_boolean('blur-effects'))
+                this.add_css_class('blurred');
+            else
+                this.remove_css_class('blurred');
+        };
+        const blurId = manager.shellSettings.connect('changed::blur-effects', updateBlur);
+        this.connect('destroy', () => manager.shellSettings.disconnect(blurId));
+        updateBlur();
+
         this.grid = new IconGrid();
         this.grid.getItemRect = item => {
             const {x, y, width, height} = this._getCellRect(item.cell);
