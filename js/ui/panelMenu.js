@@ -117,7 +117,7 @@ export const Button = GObject.registerClass({
             this.menu = new PopupMenu.PopupDummyMenu(this);
             this.add_action(this._keyController);
         } else {
-            this.setMenu(new PopupMenu.PopupMenu(this, menuAlignment, St.Side.TOP));
+            this.setMenu(new PopupMenu.PopupMenu(this, menuAlignment, Main.layoutManager.panelSide));
         }
     }
 
