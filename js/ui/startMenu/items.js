@@ -40,7 +40,7 @@ class StartMenuItem extends St.Button {
             can_focus: true,
             track_hover: true,
             reactive: true,
-            button_mask: St.ButtonMask.PRIMARY | St.ButtonMask.MIDDLE,
+            button_mask: St.ButtonMask.ONE | St.ButtonMask.TWO,
             pivot_point: new Graphene.Point({x: 0.5, y: 0.5}),
             ...params,
         });
