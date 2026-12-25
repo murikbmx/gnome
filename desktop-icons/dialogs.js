@@ -215,6 +215,7 @@ export class SettingsWindow extends Adw.PreferencesDialog {
             'bottom-right': _('Bottom right'),
         });
         addSwitch('show-home', _('Show the home folder'));
+        addSwitch('show-trash', _('Show the trash'));
         addSwitch('show-link-emblem', _('Add an emblem to links'));
         addSwitch('show-drop-place', _('Highlight the drop place'));
     }

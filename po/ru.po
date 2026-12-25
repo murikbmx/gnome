@@ -4629,3 +4629,19 @@ msgstr[2] "Новая папка с %d объектами"
 #: desktop-icons/desktopManager.js
 msgid "Untitled Folder"
 msgstr "Новая папка"
+
+#: desktop-icons/iconItem.js
+msgid "Trash"
+msgstr "Корзина"
+
+#: desktop-icons/menus.js
+msgid "Empty Trash…"
+msgstr "Очистить корзину…"
+
+#: desktop-icons/dialogs.js
+msgid "Show the trash"
+msgstr "Показывать корзину"
+
+#: data/org.gnome.shell.gschema.xml.in
+msgid "Match the panel to maximized windows"
+msgstr "Подбирать цвет панели под развёрнутые окна"
