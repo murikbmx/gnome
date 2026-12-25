@@ -131,6 +131,15 @@
         This key sets the default state of the checkbox.
       </description>
     </key>
+    <key name="wobbly-windows" type="b">
+      <default>true</default>
+      <summary>Wobbly windows</summary>
+      <description>
+        Whether windows wobble when they are moved, maximized or unmaximized.
+        Has no effect when animations are disabled or reduced motion is
+        requested.
+      </description>
+    </key>
     <key name="last-selected-power-profile" type="s">
       <default>"power-saver"</default>
       <summary>The last selected non-default power profile</summary>

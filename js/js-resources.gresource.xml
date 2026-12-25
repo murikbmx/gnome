@@ -118,6 +118,8 @@
     <file>ui/startMenu/view.js</file>
     <file>ui/taskbar.js</file>
     <file>ui/windowEffects.js</file>
+    <file>ui/windowEffects/wobblyEffect.js</file>
+    <file>ui/windowEffects/wobblyModel.js</file>
     <file>ui/panelMenu.js</file>
     <file>ui/pointerA11yTimeout.js</file>
     <file>ui/popupMenu.js</file>
