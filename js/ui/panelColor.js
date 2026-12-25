@@ -23,8 +23,9 @@ const LIGHT_LUMINANCE = 0.55;
  * is read from the window itself, so nothing that covers it gets in the way.
  */
 export class PanelColor {
-    constructor(panel) {
+    constructor(panel, onChanged) {
         this._panel = panel;
+        this._onChanged = onChanged;
         this._enabled = false;
         this._window = null;
         this._actor = null;
@@ -36,6 +37,11 @@ export class PanelColor {
         this._settings.connectObject('changed::panel-adaptive-color',
             () => this._queueUpdate(SETTLE_TIMEOUT), panel);
         panel.connect('destroy', () => this.disable());
+    }
+
+    /** Whether the panel has the color of a window */
+    get active() {
+        return this._color !== null;
     }
 
     enable() {
@@ -203,6 +209,7 @@ export class PanelColor {
             this._color = null;
             this._panel.set_style(null);
             this._panel.remove_style_class_name('light-window');
+            this._onChanged();
             return;
         }
 
@@ -217,5 +224,6 @@ export class PanelColor {
             this._panel.add_style_class_name('light-window');
         else
             this._panel.remove_style_class_name('light-window');
+        this._onChanged();
     }
 }
