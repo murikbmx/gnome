@@ -792,7 +792,10 @@ class MessagesIndicator extends St.Icon {
     }
 
     _sync() {
-        let doNotDisturb = !this._settings.get_boolean('show-banners');
+        // Do Not Disturb is no reason to show an icon next to the clock,
+        // except on the login screen with its regular top bar
+        const doNotDisturb = Main.sessionMode.isGreeter &&
+            !this._settings.get_boolean('show-banners');
         this.icon_name = doNotDisturb
             ? 'notifications-disabled-symbolic'
             : 'message-indicator-symbolic';
@@ -973,8 +976,18 @@ class DateMenuButton extends PanelMenu.Button {
         // Done with hbox for calendar and event list
 
         this._clock = new GnomeDesktop.WallClock();
-        this._clock.bind_property('clock', this._clockDisplay, 'text', GObject.BindingFlags.SYNC_CREATE);
+        this._clock.connectObject('notify::clock',
+            () => this._updateClockDisplay(), this);
         this._clock.connect('notify::timezone', this._updateTimeZone.bind(this));
+
+        this._interfaceSettings = new Gio.Settings({
+            schema_id: 'org.gnome.desktop.interface',
+        });
+        this._interfaceSettings.connectObject(
+            'changed::clock-format', () => this._updateClockDisplay(),
+            'changed::clock-show-seconds', () => this._updateClockDisplay(),
+            this);
+        this._updateClockDisplay();
 
         Main.sessionMode.connect('updated', this._sessionUpdated.bind(this));
         this._sessionUpdated();
@@ -994,8 +1007,30 @@ class DateMenuButton extends PanelMenu.Button {
         this._eventSource = eventSource;
     }
 
+    _updateClockDisplay() {
+        // The login screen has a regular top bar
+        if (Main.sessionMode.isGreeter) {
+            this._clockDisplay.text = this._clock.clock;
+            return;
+        }
+
+        const use24h =
+            this._interfaceSettings.get_string('clock-format') === '24h';
+        const seconds =
+            this._interfaceSettings.get_boolean('clock-show-seconds') ? ':%S' : '';
+        const timeFormat = use24h
+            ? `%-H:%M${seconds}`
+            : `%-I:%M${seconds} %p`;
+
+        const now = GLib.DateTime.new_now(this._clock.timezone);
+        this._clockDisplay.text =
+            `${now.format(timeFormat)}\n${now.format('%d.%m.%Y')}`;
+        this._clockDisplay.add_style_class_name('two-line');
+    }
+
     _updateTimeZone() {
         clearCachedLocalTimeZone();
+        this._updateClockDisplay();
 
         this._calendar.updateTimeZone();
     }

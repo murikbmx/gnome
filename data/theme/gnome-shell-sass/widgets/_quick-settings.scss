@@ -1,6 +1,8 @@
+$quick_toggle_border_radius: 6px;
+
 .quick-settings {
   padding: $base_padding * 3;
-  border-radius: $modal_radius * 2.25;
+  border-radius: $base_border_radius;
 
   .icon-button, .button {
     padding: $base_padding * 1.75;
@@ -13,7 +15,7 @@
 }
 
 .quick-toggle, .quick-toggle-has-menu {
-  border-radius: $forced_circular_radius;
+  border-radius: $quick_toggle_border_radius;
   min-width: 12em;
   max-width: 12em;
   min-height: $scalable_icon_size * 3; // use icon size so the button scales
@@ -54,27 +56,27 @@
     max-width: auto;
 
     &:ltr {
-      border-radius: $forced_circular_radius 0 0 $forced_circular_radius;
+      border-radius: $quick_toggle_border_radius 0 0 $quick_toggle_border_radius;
       > StBoxLayout { padding-right: $scaled_padding * 1.5; }
     }
 
     &:rtl {
-      border-radius: 0 $forced_circular_radius $forced_circular_radius 0;
+      border-radius: 0 $quick_toggle_border_radius $quick_toggle_border_radius 0;
       > StBoxLayout { padding-left: $scaled_padding * 1.5; }
     }
 
-    &:ltr:last-child { border-radius: $forced_circular_radius; }
-    &:rtl:last-child { border-radius: $forced_circular_radius; }
+    &:ltr:last-child { border-radius: $quick_toggle_border_radius; }
+    &:rtl:last-child { border-radius: $quick_toggle_border_radius; }
   }
 
   & .quick-toggle-menu-button {
     padding: $scaled_padding $scaled_padding * 1.75;
 
     &:ltr {
-      border-radius: 0 $forced_circular_radius $forced_circular_radius 0;
+      border-radius: 0 $quick_toggle_border_radius $quick_toggle_border_radius 0;
     }
     &:rtl {
-      border-radius: $forced_circular_radius 0 0 $forced_circular_radius;
+      border-radius: $quick_toggle_border_radius 0 0 $quick_toggle_border_radius;
     }
   }
 
@@ -155,7 +157,7 @@ $quick_toggle_checked_separator_color: if(
     @include button(normal);
   }
 
-  border-radius: $base_border_radius * 3;
+  border-radius: $base_border_radius;
 
   margin: $base_padding * 2 $base_padding * 3 0;
 
@@ -203,7 +205,8 @@ $quick_toggle_checked_separator_color: if(
 }
 
 .quick-settings-system-item {
-  & > StBoxLayout { spacing: $base_padding * 2; }
+  & > StBoxLayout,
+  & .quick-settings-system-buttons { spacing: $base_padding * 2; }
 
   & .power-item {
     min-height: 0;
@@ -269,4 +272,24 @@ $quick_toggle_checked_separator_color: if(
   }
 
   &.popup-inactive-menu-item { color: $fg_color; }
+}
+
+// no highlight behind the buttons of the bottom panel
+#panel.bottom,
+#panel.bottom:overview {
+  .panel-button {
+    &:focus, &:hover, &:active, &:checked {
+      &, &:hover { box-shadow: none; }
+      & .clock, &:hover .clock { box-shadow: none; }
+    }
+
+    // these are filled with a shadow
+    &.screen-recording-indicator {
+      @include panel_button($bg:$recording_indicator_color, $fg:$_base_color_light, $style: filled);
+    }
+
+    &.screen-sharing-indicator {
+      @include panel_button($bg:$privacy_indicator_color, $fg:$_base_color_light, $style: filled);
+    }
+  }
 }

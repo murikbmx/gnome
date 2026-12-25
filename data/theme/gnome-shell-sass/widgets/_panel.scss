@@ -178,3 +178,46 @@ $panel_transition_duration: 250ms; // same as the overview transition duration
     padding-right: $scaled_padding * 2;
   }
 }
+
+// Panel at the bottom of the monitor
+$bottom_panel_bg_color: #303031;
+$bottom_panel_padding: 2px;
+
+#panelBox.bottom { padding: 0 8px; }
+
+#panel.bottom {
+  height: 37px;
+  border-radius: 8px;
+  box-shadow: none;
+  background-color: transparentize($bottom_panel_bg_color, .15);
+
+  // more opaque when a window is close
+  &.window-near { background-color: $bottom_panel_bg_color; }
+
+  &:overview,
+  &.window-near:overview { background-color: transparentize($bottom_panel_bg_color, .15); }
+
+  #panelRight .panel-button,
+  #panelCenter .panel-button {
+    -natural-hpadding: $bottom_panel_padding;
+    -minimum-hpadding: $bottom_panel_padding;
+
+    .system-status-icon,
+    .panel-status-indicators-box > .system-status-icon { padding: 0 $bottom_panel_padding; }
+  }
+
+  // the parts of the panel that take care of their own spacing
+  #panelLeft .panel-button.taskbar,
+  #panelRight .panel-button.show-desktop-button {
+    -natural-hpadding: 0;
+    -minimum-hpadding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
+// The menus open next to the bottom edge, where the panel keeps them apart
+// from the edge of the screen
+.popup-menu.panel-menu { margin-bottom: 0; }

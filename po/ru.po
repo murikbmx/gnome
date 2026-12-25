@@ -3670,6 +3670,414 @@ msgstr[2] "%u входов"
 msgid "System Sounds"
 msgstr "Системные звуки"
 
+#: js/gdm/authPrompt.js:269
+msgid "Back"
+msgstr "Назад"
+
+#: js/ui/appDisplay.js:2564
+msgid "Folder name"
+msgstr "Имя папки"
+
+#: js/ui/panel.js:590
+msgid "Terminal"
+msgstr "Терминал"
+
+#: js/ui/panel.js:592
+msgid "System Monitor"
+msgstr "Системный монитор"
+
+#: js/ui/panel.js:593
+msgid "Files"
+msgstr "Файлы"
+
+#: js/ui/panel.js:597 js/ui/panel.js:631 js/ui/showDesktopButton.js:38
+msgid "Show Desktop"
+msgstr "Показать рабочий стол"
+
+#: js/ui/panel.js:631
+msgid "Restore Windows"
+msgstr "Восстановить окна"
+
+#: js/ui/taskbar.js:400
+#, javascript-format
+msgid "Quit %d Window"
+msgid_plural "Quit %d Windows"
+msgstr[0] "Закрыть %d окно"
+msgstr[1] "Закрыть %d окна"
+msgstr[2] "Закрыть %d окон"
+
+#: js/ui/taskbar.js:857
+msgid "Taskbar"
+msgstr "Панель задач"
+
+#: js/ui/search.js:887
+msgid "Searching"
+msgstr "Поиск"
+
+#: js/ui/startMenu.js
+msgid "Start"
+msgstr "Пуск"
+
+#: js/ui/startMenu.js
+msgid "Search…"
+msgstr "Поиск…"
+
+#: js/ui/startMenu.js
+msgid "Pinned"
+msgstr "Закреплённые"
+
+#: js/ui/startMenu.js
+msgid "All Apps"
+msgstr "Все приложения"
+
+#: js/ui/startMenu.js
+msgid "New"
+msgstr "Новое"
+
+#: js/ui/startMenu.js
+msgid "Pin to Start"
+msgstr "Закрепить в меню «Пуск»"
+
+#: js/ui/startMenu.js
+msgid "Unpin from Start"
+msgstr "Открепить от меню «Пуск»"
+
+#: js/ui/startMenu.js
+msgid "Create Desktop Shortcut"
+msgstr "Создать ярлык на рабочем столе"
+
+#: js/ui/startMenu.js
+msgid "Delete Desktop Shortcut"
+msgstr "Удалить ярлык с рабочего стола"
+
+#: js/ui/startMenu.js
+msgid "Open Folder Location"
+msgstr "Открыть расположение папки"
+
+#: js/ui/startMenu.js
+msgid "Failed to open folder"
+msgstr "Не удалось открыть папку"
+
+#: js/ui/startMenu.js
+msgid "Session"
+msgstr "Сессия"
+
+#: js/ui/startMenu.js
+msgid "Menu Settings"
+msgstr "Настройки меню"
+
+#: js/ui/startMenu.js
+msgid "Activities Overview"
+msgstr "Обзор"
+
+#: js/ui/status/netSpeed.js
+msgid "Network Speed"
+msgstr "Скорость сети"
+
+#: js/ui/status/trayOverflow.js
+msgid "Tray Icons"
+msgstr "Значки в трее"
+
+#: desktop-icons/desktopManager.js
+msgid "The operation failed"
+msgstr "Не удалось выполнить операцию"
+
+#: desktop-icons/desktopManager.js
+msgid "New Folder"
+msgstr "Создать папку"
+
+#: desktop-icons/desktopManager.js
+msgid "Folder Creation Failed"
+msgstr "Не удалось создать папку"
+
+#: desktop-icons/desktopManager.js
+msgid "Document Creation Failed"
+msgstr "Не удалось создать документ"
+
+#: desktop-icons/desktopManager.js
+msgid "Dropped Text"
+msgstr "Перетащенный текст"
+
+#: desktop-icons/dialogs.js
+msgid "Can’t open the file"
+msgstr "Не удалось открыть файл"
+
+#: desktop-icons/dialogs.js
+msgid "Select Extract Destination"
+msgstr "Выбор папки для извлечения"
+
+#: desktop-icons/dialogs.js
+msgid "No Extraction Folder"
+msgstr "Нет папки для извлечения"
+
+#: desktop-icons/dialogs.js
+msgid "File name"
+msgstr "Имя файла"
+
+#: desktop-icons/dialogs.js
+msgid "Rename"
+msgstr "Переименовать"
+
+#: desktop-icons/dialogs.js
+msgid "Desktop Icons Settings"
+msgstr "Параметры значков рабочего стола"
+
+#: desktop-icons/dialogs.js
+msgid "Icon size"
+msgstr "Размер значков"
+
+#: desktop-icons/dialogs.js
+msgid "Tiny"
+msgstr "Крошечный"
+
+#: desktop-icons/dialogs.js
+msgid "Small"
+msgstr "Маленький"
+
+#: desktop-icons/dialogs.js
+msgid "Standard"
+msgstr "Стандартный"
+
+#: desktop-icons/dialogs.js
+msgid "Large"
+msgstr "Большой"
+
+#: desktop-icons/dialogs.js
+msgid "Corner for new icons"
+msgstr "Угол для новых значков"
+
+#: desktop-icons/dialogs.js
+msgid "Top left"
+msgstr "Верхний левый"
+
+#: desktop-icons/dialogs.js
+msgid "Top right"
+msgstr "Верхний правый"
+
+#: desktop-icons/dialogs.js
+msgid "Bottom left"
+msgstr "Нижний левый"
+
+#: desktop-icons/dialogs.js
+msgid "Bottom right"
+msgstr "Нижний правый"
+
+#: desktop-icons/dialogs.js
+msgid "Show the home folder"
+msgstr "Показывать домашнюю папку"
+
+#: desktop-icons/dialogs.js
+msgid "Add an emblem to links"
+msgstr "Добавлять эмблему к ссылкам"
+
+#: desktop-icons/dialogs.js
+msgid "Highlight the drop place"
+msgstr "Подсвечивать место при перетаскивании"
+
+#: desktop-icons/iconItem.js
+msgid "Home"
+msgstr "Домашняя папка"
+
+#: desktop-icons/iconItem.js
+msgid "Broken Link"
+msgstr "Неработающая ссылка"
+
+#: desktop-icons/iconItem.js
+msgid "This file can not be opened because it is a broken link."
+msgstr "Невозможно открыть этот файл, потому что это неработающая ссылка."
+
+#: desktop-icons/iconItem.js
+msgid "Broken Desktop File"
+msgstr "Повреждённый файл .desktop"
+
+#: desktop-icons/iconItem.js
+msgid "This .desktop file has errors or points to a program that is not installed."
+msgstr "Этот файл .desktop содержит ошибки или указывает на неустановленную программу."
+
+#: desktop-icons/iconItem.js
+msgid "Invalid Permissions on Desktop File"
+msgstr "Неверные права доступа к файлу .desktop"
+
+#: desktop-icons/iconItem.js
+msgid "This .desktop file can not be launched because other users can change it."
+msgstr "Этот файл .desktop нельзя запустить, потому что его могут изменить другие пользователи."
+
+#: desktop-icons/iconItem.js
+msgid "Untrusted Desktop File"
+msgstr "Недоверенный файл .desktop"
+
+#: desktop-icons/iconItem.js
+msgid "This .desktop file is not trusted. To enable launching, right-click it and choose “Allow Launching”."
+msgstr "Этот файл .desktop не является доверенным. Чтобы его можно было запустить, щёлкните по нему правой кнопкой мыши и выберите «Разрешить запуск»."
+
+#: desktop-icons/menus.js
+msgid "New Document"
+msgstr "Создать документ"
+
+#: desktop-icons/fileOperations.js
+msgid "Redo"
+msgstr "Повторить"
+
+#: desktop-icons/menus.js
+msgid "Select All"
+msgstr "Выделить всё"
+
+#: desktop-icons/menus.js
+msgid "Arrange Icons"
+msgstr "Упорядочить значки"
+
+#: desktop-icons/menus.js
+msgid "Arrange By…"
+msgstr "Упорядочить по…"
+
+#: desktop-icons/menus.js
+msgid "Show Desktop in Files"
+msgstr "Показать рабочий стол в Файлах"
+
+#: desktop-icons/menus.js
+msgid "Open in Terminal"
+msgstr "Открыть в терминале"
+
+#: desktop-icons/menus.js
+msgid "Keep Arranged"
+msgstr "Сохранять порядок"
+
+#: desktop-icons/menus.js
+msgid "Arrange Home Folder Too"
+msgstr "Упорядочивать и домашнюю папку"
+
+#: desktop-icons/menus.js
+msgid "Sort by Name"
+msgstr "Сортировать по названию"
+
+#: desktop-icons/menus.js
+msgid "Sort by Name Descending"
+msgstr "Сортировать по названию в порядке убывания"
+
+#: desktop-icons/menus.js
+msgid "Sort by Modified Time"
+msgstr "Сортировать по времени изменения"
+
+#: desktop-icons/menus.js
+msgid "Sort by Type"
+msgstr "Сортировать по типу"
+
+#: desktop-icons/menus.js
+msgid "Sort by Size"
+msgstr "Сортировать по размеру"
+
+#: desktop-icons/menus.js
+msgid "Open"
+msgstr "Открыть"
+
+#: desktop-icons/menus.js
+msgid "Open All…"
+msgstr "Открыть всё…"
+
+#: desktop-icons/menus.js
+msgid "Scripts"
+msgstr "Сценарии"
+
+#: desktop-icons/menus.js
+msgid "Open With Other Application"
+msgstr "Открыть в другом приложении"
+
+#: desktop-icons/menus.js
+msgid "Open All With Other Application…"
+msgstr "Открыть всё в другом приложении…"
+
+#: desktop-icons/menus.js
+msgid "Run as a Program"
+msgstr "Запустить как программу"
+
+#: desktop-icons/menus.js
+msgid "Cut"
+msgstr "Вырезать"
+
+#: desktop-icons/menus.js
+msgid "Rename…"
+msgstr "Переименовать…"
+
+#: desktop-icons/menus.js
+msgid "Move to Trash"
+msgstr "Удалить в корзину"
+
+#: desktop-icons/menus.js
+msgid "Delete Permanently"
+msgstr "Удалить безвозвратно"
+
+#: desktop-icons/menus.js
+msgid "Don’t Allow Launching"
+msgstr "Запретить запуск"
+
+#: desktop-icons/menus.js
+msgid "Allow Launching"
+msgstr "Разрешить запуск"
+
+#: desktop-icons/menus.js
+msgid "Failed to change the permissions"
+msgstr "Не удалось изменить права доступа"
+
+#: desktop-icons/menus.js
+msgid "Properties"
+msgstr "Свойства"
+
+#: desktop-icons/menus.js
+msgid "Common Properties"
+msgstr "Общие свойства"
+
+#: desktop-icons/menus.js
+msgid "Show All in Files"
+msgstr "Показать всё в Файлах"
+
+#: desktop-icons/menus.js
+msgid "Extract Here"
+msgstr "Извлечь сюда"
+
+#: desktop-icons/menus.js
+msgid "Extract To…"
+msgstr "Извлечь в…"
+
+#: desktop-icons/menus.js
+msgid "Send to…"
+msgstr "Отправить…"
+
+#: desktop-icons/util.js
+msgid "No terminal is installed"
+msgstr "Терминал не установлен"
+
+#: js/ui/desktopIcons.js
+msgid "Desktop Icons"
+msgstr "Значки рабочего стола"
+
+#: desktop-icons/menus.js
+#, javascript-format
+msgid "Compress %d Folder"
+msgid_plural "Compress %d Folders"
+msgstr[0] "Сжать %d папку"
+msgstr[1] "Сжать %d папки"
+msgstr[2] "Сжать %d папок"
+
+#: desktop-icons/menus.js
+#, javascript-format
+msgid "Compress %d File"
+msgid_plural "Compress %d Files"
+msgstr[0] "Сжать %d файл"
+msgstr[1] "Сжать %d файла"
+msgstr[2] "Сжать %d файлов"
+
+#: desktop-icons/menus.js
+#, javascript-format
+msgid "New Folder With %d Item"
+msgid_plural "New Folder With %d Items"
+msgstr[0] "Новая папка с %d объектом"
+msgstr[1] "Новая папка с %d объектами"
+msgstr[2] "Новая папка с %d объектами"
+
+#: desktop-icons/desktopManager.js
+msgid "Untitled Folder"
+msgstr "Новая папка"
+
 #~ msgid "Could not parse command:"
 #~ msgstr "Не удалось разобрать команду:"
 

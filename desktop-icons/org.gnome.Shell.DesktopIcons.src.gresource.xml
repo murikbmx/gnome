@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/org/gnome/Shell/DesktopIcons">
+    <file>stylesheet.css</file>
+  </gresource>
+  <gresource prefix="/org/gnome/Shell/DesktopIcons/js">
+    <file>main.js</file>
+    <file>desktopManager.js</file>
+    <file>desktopWindow.js</file>
+    <file>dialogs.js</file>
+    <file>fileOperations.js</file>
+    <file>folderMenu.js</file>
+    <file>iconItem.js</file>
+    <file>menus.js</file>
+    <file>thumbnails.js</file>
+    <file>util.js</file>
+
+    <file>misc/config.js</file>
+  </gresource>
+</gresources>

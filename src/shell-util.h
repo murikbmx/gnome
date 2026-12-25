@@ -118,4 +118,6 @@ GPid shell_util_spawn_async (const char          *working_directory,
                              GSpawnFlags          flags,
                              GError             **error);
 
+gboolean shell_util_make_x11_window_desktop (MetaWindow *window);
+
 G_END_DECLS

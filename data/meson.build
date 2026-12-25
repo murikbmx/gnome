@@ -119,7 +119,11 @@ schema = configure_file(
   configuration: schemaconf,
   install_dir: schemadir
 )
-install_data('00_org.gnome.shell.gschema.override', install_dir: schemadir)
+install_data(
+  '00_org.gnome.shell.gschema.override',
+  '10_org.gnome.shell.windows-style.gschema.override',
+  install_dir: schemadir
+)
 
 if have_systemd
   unitconf = configuration_data()

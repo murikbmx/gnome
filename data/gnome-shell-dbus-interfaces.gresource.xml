@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
   <gresource prefix="/org/gnome/shell/dbus-interfaces">
+    <file preprocess="xml-stripblanks">com.canonical.dbusmenu.xml</file>
     <file preprocess="xml-stripblanks">net.hadess.SensorProxy.xml</file>
     <file preprocess="xml-stripblanks">net.reactivated.Fprint.Device.xml</file>
     <file preprocess="xml-stripblanks">net.reactivated.Fprint.Manager.xml</file>
@@ -57,6 +58,8 @@
     <file preprocess="xml-stripblanks">org.gnome.Shell.xml</file>
     <file preprocess="xml-stripblanks">org.Gtk.MountOperationHandler.xml</file>
     <file preprocess="xml-stripblanks">org.gtk.Notifications.xml</file>
+    <file preprocess="xml-stripblanks">org.kde.StatusNotifierItem.xml</file>
+    <file preprocess="xml-stripblanks">org.kde.StatusNotifierWatcher.xml</file>
     <file preprocess="xml-stripblanks">org.mpris.MediaPlayer2.Player.xml</file>
     <file preprocess="xml-stripblanks">org.mpris.MediaPlayer2.xml</file>
   </gresource>

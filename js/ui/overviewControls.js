@@ -156,6 +156,8 @@ class ControlsManagerLayout extends Clutter.LayoutManager {
 
         const startY = this._workAreaBox.y1;
         box.y1 += startY;
+        // Leave room for a panel at the bottom of the monitor
+        box.y2 = Math.min(box.y2, this._workAreaBox.y2);
         const [width, height] = box.get_size();
         const spacing = Math.round(height * VERTICAL_SPACING_RATIO);
         let availableHeight = height;
@@ -418,6 +420,15 @@ class ControlsManager extends St.Widget {
         this._lastOverlayKeyTime = 0;
         global.display.connectObject('overlay-key', () => {
             if (this._a11ySettings.get_boolean('stickykeys-enable'))
+                return;
+
+            const {startMenu} = Main.panel.statusArea;
+            if (startMenu?.container.visible) {
+                startMenu.toggleMenu();
+                return;
+            }
+
+            if (Main.actionMode === Shell.ActionMode.POPUP)
                 return;
 
             const {initialState, finalState, transitioning} =

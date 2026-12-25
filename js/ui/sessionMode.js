@@ -92,9 +92,12 @@ const _modes = {
         unlockDialog: UnlockDialog,
         components: USER_SESSION_COMPONENTS,
         panel: {
-            left: ['activities'],
-            center: ['dateMenu'],
-            right: ['screenRecording', 'screenSharing', 'dwellClick', 'a11y', 'keyboard', 'quickSettings'],
+            left: ['startMenu', 'taskbar'],
+            center: [],
+            right: [
+                'screenRecording', 'screenSharing', 'netSpeed', 'trayOverflow',
+                'dwellClick', 'a11y', 'keyboard', 'quickSettings', 'dateMenu', 'showDesktop',
+            ],
         },
     },
 };

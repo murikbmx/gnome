@@ -1,0 +1,58 @@
+/* Taskbar */
+
+.taskbar {
+  .taskbar-scroll-view.overflowing { -st-hfade-offset: 29px; }
+
+  .taskbar-app-icon {
+    padding: 0 2px;
+    border: none;
+    background: none;
+    box-shadow: none;
+
+    .taskbar-app-container {
+      transition-duration: 100ms;
+    }
+
+    &:focus .taskbar-app-container { background-color: rgba(238, 238, 236, 0.1); }
+
+    // highlight pinned apps while an icon is being dragged
+    .taskbar-app-container.favorite { background-color: rgba(80, 150, 255, 0.4); }
+
+    .taskbar-icon-area { padding: 0 4px; }
+    .taskbar-icon-padding { padding: 4px; }
+
+    .overview-icon {
+      padding: 0;
+      margin: 0;
+      border: none;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+  }
+
+  .taskbar-drag-placeholder { padding: 0 4px; }
+
+  .taskbar-badge {
+    font-size: 12px;
+    font-weight: bold;
+    height: 16px;
+    margin: 2px 0 0 2px;
+    padding: 0.2em 0.5em;
+    border-radius: 1em;
+    text-align: center;
+    color: white;
+    background-color: rgba(214, 0, 0, 0.8);
+  }
+}
+
+// Show desktop button
+.show-desktop-strip {
+  width: 8px;
+  border: 0 solid rgb(192, 28, 40);
+  border-left-width: 1px;
+  border-radius: 0 8px 8px 0;
+
+  .show-desktop-button:hover &,
+  .show-desktop-button:focus & { background-color: rgba(200, 200, 200, 0.4); }
+}

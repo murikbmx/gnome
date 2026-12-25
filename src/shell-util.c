@@ -25,6 +25,8 @@
 #include <meta/display.h>
 #ifdef HAVE_X11_CLIENT
 #include <meta/meta-x11-display.h>
+#include <mtk/mtk-x11.h>
+#include <X11/Xatom.h>
 #endif
 
 #include <locale.h>
@@ -800,6 +802,52 @@ shell_util_has_x11_display_extension (MetaDisplay *display,
 
   xdisplay = meta_x11_display_get_xdisplay (x11_display);
   return XQueryExtension (xdisplay, extension, &op, &event, &error);
+#else
+  return FALSE;
+#endif
+}
+
+/**
+ * shell_util_make_x11_window_desktop:
+ * @window: a #MetaWindow
+ *
+ * Sets the type of an X11 window to _NET_WM_WINDOW_TYPE_DESKTOP, for toolkits
+ * that don't have API for that. This is the counterpart of
+ * meta_wayland_client_make_desktop().
+ *
+ * Returns: %TRUE if the type was set, %FALSE if @window is not an X11 window
+ */
+gboolean
+shell_util_make_x11_window_desktop (MetaWindow *window)
+{
+#ifdef HAVE_X11_CLIENT
+  MetaX11Display *x11_display;
+  Display *xdisplay;
+  Window xwindow;
+  Atom desktop;
+
+  g_return_val_if_fail (META_IS_WINDOW (window), FALSE);
+
+  if (meta_window_get_client_type (window) != META_WINDOW_CLIENT_TYPE_X11)
+    return FALSE;
+
+  x11_display = meta_display_get_x11_display (meta_window_get_display (window));
+  if (!x11_display)
+    return FALSE;
+
+  xdisplay = meta_x11_display_get_xdisplay (x11_display);
+  xwindow = meta_x11_display_lookup_xwindow (x11_display, window);
+  if (xwindow == None)
+    return FALSE;
+
+  desktop = XInternAtom (xdisplay, "_NET_WM_WINDOW_TYPE_DESKTOP", False);
+
+  mtk_x11_error_trap_push (xdisplay);
+  XChangeProperty (xdisplay, xwindow,
+                   XInternAtom (xdisplay, "_NET_WM_WINDOW_TYPE", False),
+                   XA_ATOM, 32, PropModeReplace,
+                   (unsigned char *) &desktop, 1);
+  return mtk_x11_error_trap_pop_with_return (xdisplay) == Success;
 #else
   return FALSE;
 #endif
