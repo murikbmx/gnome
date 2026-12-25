@@ -43,7 +43,7 @@ const CYCLE_MEMORY_TIME = 3000;
 
 const INDICATOR_SIZE = 3;
 // The part of the width of the button that the indicator takes
-const INDICATOR_WIDTH_FACTOR = 0.255;
+const INDICATOR_WIDTH_FACTOR = 0.15;
 const MAX_INDICATORS = 4;
 
 const DANCE_PERIOD = 3000;
