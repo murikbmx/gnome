@@ -161,7 +161,8 @@ Description: graphical shell for the GNOME desktop
 
 Package: gnome-shell-common
 Architecture: all
-Depends: ${misc:Depends}
+Depends: yaru-theme-icon (>= 26.04),
+         ${misc:Depends}
 Recommends: yaru-theme-gnome-shell (>= 25.10)
 Breaks: gnome-session-common (<< 50~alpha)
 Description: common files for the GNOME graphical shell
