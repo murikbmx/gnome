@@ -19,6 +19,29 @@ import * as SwitcherPopup from '../switcherPopup.js';
 export const INPUT_SOURCE_TYPE_XKB = 'xkb';
 export const INPUT_SOURCE_TYPE_IBUS = 'ibus';
 
+// XKB layouts whose name isn't the code of the country
+const LAYOUT_COUNTRIES = {
+    ara: 'SA',
+    latam: 'MX',
+    uk: 'GB',
+};
+
+/**
+ * @param {string} id - id of an XKB layout, with or without a variant
+ * @returns {?string} an emoji, or null if no country matches the layout
+ */
+function getLayoutFlag(id) {
+    const [layout] = id.split('+');
+    const country = LAYOUT_COUNTRIES[layout] ??
+        (/^[a-z]{2}$/.test(layout) ? layout.toUpperCase() : null);
+    if (!country)
+        return null;
+
+    // A flag is the country code spelled in regional indicator symbols
+    return String.fromCodePoint(
+        ...[...country].map(c => 0x1f1e6 + c.charCodeAt(0) - 'A'.charCodeAt(0)));
+}
+
 export const LayoutMenuItem = GObject.registerClass(
 class LayoutMenuItem extends PopupMenu.PopupBaseMenuItem {
     _init(displayName, shortName) {
@@ -595,6 +618,7 @@ export class InputSourceManager extends Signals.EventEmitter {
             if (type === INPUT_SOURCE_TYPE_XKB) {
                 [exists, displayName, shortName] =
                     this._xkbInfo.get_layout_info(id);
+                shortName = getLayoutFlag(id) ?? shortName;
             } else if (type === INPUT_SOURCE_TYPE_IBUS) {
                 if (this._disableIBus)
                     continue;
@@ -618,7 +642,8 @@ export class InputSourceManager extends Signals.EventEmitter {
         if (infosList.length === 0) {
             const type = INPUT_SOURCE_TYPE_XKB;
             const id = KeyboardManager.DEFAULT_LAYOUT;
-            const [, displayName, shortName] = this._xkbInfo.get_layout_info(id);
+            const [, displayName, layoutName] = this._xkbInfo.get_layout_info(id);
+            const shortName = getLayoutFlag(id) ?? layoutName;
             infosList.push({type, id, displayName, shortName});
         }
 

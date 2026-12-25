@@ -2178,6 +2178,38 @@ msgctxt "System menu in the top bar"
 msgid "System"
 msgstr "Система"
 
+#: js/ui/panel.js:590
+msgid "Terminal"
+msgstr "Терминал"
+
+#: js/ui/panel.js:592
+msgid "System Monitor"
+msgstr "Системный монитор"
+
+#: js/ui/panel.js:593
+msgid "Files"
+msgstr "Файлы"
+
+#: js/ui/panel.js:597 js/ui/panel.js:631 js/ui/showDesktopButton.js:38
+msgid "Show Desktop"
+msgstr "Показать рабочий стол"
+
+#: js/ui/panel.js:631
+msgid "Restore Windows"
+msgstr "Восстановить окна"
+
+#: js/ui/taskbar.js:400
+#, javascript-format
+msgid "Quit %d Window"
+msgid_plural "Quit %d Windows"
+msgstr[0] "Закрыть %d окно"
+msgstr[1] "Закрыть %d окна"
+msgstr[2] "Закрыть %d окон"
+
+#: js/ui/taskbar.js:857
+msgid "Taskbar"
+msgstr "Панель задач"
+
 #: js/ui/panel.js:498
 msgid "Top Bar"
 msgstr "Верхняя панель"
@@ -2409,6 +2441,70 @@ msgstr "Открыть \"%s\""
 msgid "The PIM must be a number or empty"
 msgstr "PIM должен содержать цифры или быть пустым"
 
+#: js/ui/startMenu.js
+msgid "Start"
+msgstr "Пуск"
+
+#: js/ui/startMenu.js
+msgid "Search…"
+msgstr "Поиск…"
+
+#: js/ui/startMenu.js
+msgid "Pinned"
+msgstr "Закреплённые"
+
+#: js/ui/startMenu.js
+msgid "All Apps"
+msgstr "Все приложения"
+
+#: js/ui/startMenu.js
+msgid "New"
+msgstr "Новое"
+
+#: js/ui/startMenu.js
+msgid "Pin to Start"
+msgstr "Закрепить в меню «Пуск»"
+
+#: js/ui/startMenu.js
+msgid "Unpin from Start"
+msgstr "Открепить от меню «Пуск»"
+
+#: js/ui/startMenu.js
+msgid "Create Desktop Shortcut"
+msgstr "Создать ярлык на рабочем столе"
+
+#: js/ui/startMenu.js
+msgid "Delete Desktop Shortcut"
+msgstr "Удалить ярлык с рабочего стола"
+
+#: js/ui/startMenu.js
+msgid "Open Folder Location"
+msgstr "Открыть расположение папки"
+
+#: js/ui/startMenu.js
+msgid "Failed to open folder"
+msgstr "Не удалось открыть папку"
+
+#: js/ui/startMenu.js
+msgid "Session"
+msgstr "Сессия"
+
+#: js/ui/startMenu.js
+msgid "Menu Settings"
+msgstr "Настройки меню"
+
+#: js/ui/startMenu.js
+msgid "Activities Overview"
+msgstr "Обзор"
+
+#: js/ui/startMenu.js
+msgid "No Results Found"
+msgstr "Ничего не найдено"
+
+#: js/ui/startMenu.js
+msgid "Try a different search"
+msgstr "Попробуйте изменить поисковый запрос"
+
 #: js/ui/status/accessibility.js:45 js/ui/status/accessibility.js:153
 msgid "High Contrast"
 msgstr "Высокая контрастность"
@@ -2558,10 +2654,6 @@ msgstr "Открыть меню яркости"
 #: js/ui/status/darkMode.js:12
 msgid "Dark Style"
 msgstr "Темный стиль"
-
-#: js/ui/status/doNotDisturb.js:10
-msgid "Do Not Disturb"
-msgstr "Не беспокоить"
 
 #: js/ui/status/dwellClick.js:14
 msgid "Single Click"
@@ -2753,7 +2845,7 @@ msgstr "Пользовательский"
 #: js/ui/status/powerProfiles.js:45
 msgctxt "Quick settings button title"
 msgid "Power Mode"
-msgstr "Питание"
+msgstr "Режим питания"
 
 #: js/ui/status/powerProfiles.js:46
 msgid "Open power profiles menu"
@@ -2780,6 +2872,10 @@ msgstr "Остановить совместный доступ к экрану"
 #: js/ui/status/rfkill.js:97
 msgid "Airplane Mode"
 msgstr "Авиарежим"
+
+#: js/ui/status/screenshot.js:14
+msgid "Screenshot"
+msgstr "Скриншот"
 
 #: js/ui/status/system.js:174
 msgid "Power Off Menu"
@@ -3808,12 +3904,6 @@ msgstr "Системные звуки"
 #~ msgid "Search Results"
 #~ msgstr "Результаты поиска"
 
-#~ msgid "No Results Found"
-#~ msgstr "Результатов не найдено"
-
-#~ msgid "Try a different search"
-#~ msgstr "Попробуйте другой поисковый запрос"
-
 #~ msgid "No Installed Extensions"
 #~ msgstr "Нет установленных расширений"
 
@@ -3910,9 +4000,6 @@ msgstr "Системные звуки"
 
 #~ msgid "Window management and application launching"
 #~ msgstr "Управление окнами и запуск приложений"
-
-#~ msgid "Screenshot"
-#~ msgstr "Снимок экрана"
 
 #~ msgid "%H∶%M"
 #~ msgstr "%H∶%M"

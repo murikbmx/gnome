@@ -278,26 +278,44 @@ class SystemItem extends QuickSettingsItem {
             GObject.BindingFlags.SYNC_CREATE);
         this.child.add_child(this._laptopSpacer);
 
+        // The start menu has these actions, so they are only
+        // needed on the lock and login screens
+        this._buttons = new St.BoxLayout({
+            style_class: 'quick-settings-system-buttons',
+        });
+        this.child.add_child(this._buttons);
+
         const screenshotItem = new ScreenshotItem();
-        this.child.add_child(screenshotItem);
+        this._buttons.add_child(screenshotItem);
 
         const settingsItem = new SettingsItem();
-        this.child.add_child(settingsItem);
+        this._buttons.add_child(settingsItem);
 
         this._desktopSpacer = new Clutter.Actor({x_expand: true});
         this._powerToggle.bind_property('visible',
             this._desktopSpacer, 'visible',
             GObject.BindingFlags.INVERT_BOOLEAN |
             GObject.BindingFlags.SYNC_CREATE);
-        this.child.add_child(this._desktopSpacer);
+        this._buttons.add_child(this._desktopSpacer);
 
         const lockItem = new LockItem();
-        this.child.add_child(lockItem);
+        this._buttons.add_child(lockItem);
 
         const shutdownItem = new ShutdownItem();
-        this.child.add_child(shutdownItem);
+        this._buttons.add_child(shutdownItem);
 
         this.menu = shutdownItem.menu;
+
+        this._powerToggle.connectObject(
+            'notify::visible', () => this._sync(), this);
+        Main.sessionMode.connectObject('updated', () => this._sync(), this);
+        this._sync();
+    }
+
+    _sync() {
+        const {isLocked, isGreeter} = Main.sessionMode;
+        this._buttons.visible = isLocked || isGreeter;
+        this.visible = this._buttons.visible || this._powerToggle.visible;
     }
 
     get powerToggle() {
@@ -337,6 +355,8 @@ class Indicator extends SystemIndicator {
             'notify::gicon', () => this._sync(),
             'notify::fallback-icon-name', () => this._sync(),
             this);
+        this._systemItem.connectObject(
+            'notify::visible', () => this._sync(), this);
 
         this.quickSettingsItems.push(this._systemItem);
 
@@ -357,5 +377,6 @@ class Indicator extends SystemIndicator {
             this._indicator.icon_name = 'system-shutdown-symbolic';
             this._percentageLabel.hide();
         }
+        this._indicator.visible = this._systemItem.visible;
     }
 });
