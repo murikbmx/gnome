@@ -127,6 +127,10 @@ export class FileOperations {
         this._callOperation('TrashURIs', 'as', [uris]);
     }
 
+    emptyTrash() {
+        this._callOperation('EmptyTrash', 'b', [true]);
+    }
+
     delete(uris) {
         this._callOperation('DeleteURIs', 'as', [uris]);
     }
