@@ -34,6 +34,11 @@ import * as BackgroundAppsStatus from './status/backgroundApps.js';
 import {DateMenuButton} from './dateMenu.js';
 import {ATIndicator} from './status/accessibility.js';
 import {InputSourceIndicator} from './status/keyboard.js';
+import {NetSpeedIndicator} from './status/netSpeed.js';
+import {TrayOverflowIndicator} from './status/trayOverflow.js';
+import {StartMenuButton} from './startMenu.js';
+import {TaskbarButton} from './taskbar.js';
+import {ShowDesktopButton} from './showDesktopButton.js';
 import {DwellClickIndicator} from './status/dwellClick.js';
 import {ScreenRecordingIndicator, ScreenSharingIndicator} from './status/remoteAccess.js';
 
@@ -440,6 +445,11 @@ const PANEL_ITEM_IMPLEMENTATIONS = {
     'dwellClick': DwellClickIndicator,
     'screenRecording': ScreenRecordingIndicator,
     'screenSharing': ScreenSharingIndicator,
+    'startMenu': StartMenuButton,
+    'taskbar': TaskbarButton,
+    'netSpeed': NetSpeedIndicator,
+    'trayOverflow': TrayOverflowIndicator,
+    'showDesktop': ShowDesktopButton,
 };
 
 export class Panel extends St.Widget {

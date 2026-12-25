@@ -74,6 +74,7 @@
     <file>ui/ctrlAltTab.js</file>
     <file>ui/dash.js</file>
     <file>ui/dateMenu.js</file>
+    <file>ui/desktopIcons.js</file>
     <file>ui/dialog.js</file>
     <file>ui/dnd.js</file>
     <file>ui/endSessionDialog.js</file>
@@ -107,6 +108,10 @@
     <file>ui/padOsd.js</file>
     <file>ui/pageIndicators.js</file>
     <file>ui/panel.js</file>
+    <file>ui/showDesktopButton.js</file>
+    <file>ui/startMenu.js</file>
+    <file>ui/taskbar.js</file>
+    <file>ui/windowEffects.js</file>
     <file>ui/panelMenu.js</file>
     <file>ui/pointerA11yTimeout.js</file>
     <file>ui/popupMenu.js</file>
@@ -150,6 +155,8 @@
     <file>ui/components/polkitAgent.js</file>
 
     <file>ui/status/accessibility.js</file>
+    <file>ui/status/netSpeed.js</file>
+    <file>ui/status/trayOverflow.js</file>
     <file>ui/status/autoRotate.js</file>
     <file>ui/status/backgroundApps.js</file>
     <file>ui/status/backlight.js</file>
