@@ -40,6 +40,7 @@ export const BoxPointer = GObject.registerClass({
         this._userArrowSide = arrowSide;
         this._arrowOrigin = 0;
         this._arrowActor = null;
+        this._backdrop = null;
         this.bin = new St.Bin(binProperties);
         this.add_child(this.bin);
         this._border = new St.DrawingArea();
@@ -71,6 +72,14 @@ export const BoxPointer = GObject.registerClass({
             return Clutter.EVENT_STOP;
 
         return Clutter.EVENT_PROPAGATE;
+    }
+
+    /**
+     * @param {Clutter.Actor} backdrop - an actor to show below the contents
+     */
+    setBackdrop(backdrop) {
+        this._backdrop = backdrop;
+        this.insert_child_below(backdrop, this.bin);
     }
 
     get arrowSide() {
@@ -245,6 +254,14 @@ export const BoxPointer = GObject.registerClass({
             break;
         }
         this.bin.allocate(childBox);
+
+        if (this._backdrop) {
+            const contentBox = this.bin.child.get_allocation_box();
+            const [width, height] = contentBox.get_size();
+            contentBox.set_origin(childBox.x1 + contentBox.x1, childBox.y1 + contentBox.y1);
+            contentBox.set_size(width, height);
+            this._backdrop.allocate(contentBox);
+        }
     }
 
     _drawBorder(area) {

@@ -4094,6 +4094,10 @@ msgstr "Показывать корзину"
 msgid "Match the panel to maximized windows"
 msgstr "Подбирать цвет панели под развёрнутые окна"
 
+#: data/org.gnome.shell.gschema.xml.in
+msgid "Blur what is below the panel and the start menu"
+msgstr "Размывать фон под панелью и меню «Пуск»"
+
 #~ msgid "Could not parse command:"
 #~ msgstr "Не удалось разобрать команду:"
 

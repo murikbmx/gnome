@@ -1,5 +1,6 @@
 import Atk from 'gi://Atk';
 import Clutter from 'gi://Clutter';
+import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 import Graphene from 'gi://Graphene';
@@ -11,6 +12,7 @@ import St from 'gi://St';
 import * as Animation from './animation.js';
 import {AppMenu} from './appMenu.js';
 import * as Config from '../misc/config.js';
+import {BlurBackdrop} from './blurBackdrop.js';
 import * as BoxPointer from './boxpointer.js';
 import * as CtrlAltTab from './ctrlAltTab.js';
 import * as DND from './dnd.js';
@@ -58,6 +60,9 @@ const N_QUICK_SETTINGS_COLUMNS = 2;
 
 const PROXIMITY_DISTANCE = 20;
 const PROXIMITY_UPDATE_INTERVAL = 200;
+
+const BACKDROP_BLUR_RADIUS = 60;
+const BACKDROP_CORNER_RADIUS = 8;
 
 const INACTIVE_WORKSPACE_DOT_SCALE = 0.75;
 
@@ -858,7 +863,23 @@ class Panel extends St.Widget {
         this.menuManager = new PopupMenu.PopupMenuManager(this);
 
         this._contextMenu = null;
-        this._color = new PanelColor(this);
+        this._color = new PanelColor(this, () => this._updateBackdrop());
+        this._backdrop = new BlurBackdrop({
+            source: Main.layoutManager._backgroundGroup,
+            blurRadius: BACKDROP_BLUR_RADIUS,
+            cornerRadius: BACKDROP_CORNER_RADIUS,
+            tintClass: 'panel-tint',
+        });
+        this._backdrop.hide();
+        this.add_child(this._backdrop);
+        this._shellSettings = new Gio.Settings({schema_id: 'org.gnome.shell'});
+        this._shellSettings.connectObject('changed::blur-effects',
+            () => this._updateBackdrop(), this);
+        Main.overview.connectObject(
+            'showing', () => this._updateBackdrop(),
+            'hidden', () => this._updateBackdrop(), this);
+        Main.layoutManager.panelBox.connectObject('notify::allocation',
+            () => this._backdrop.updateOffset(), this);
         this._proximity = new PanelProximity(this, near => {
             if (near)
                 this.add_style_class_name('window-near');
@@ -912,6 +933,10 @@ class Panel extends St.Widget {
     _allocateBottomPanel(box) {
         const [allocWidth, allocHeight] = box.get_size();
         const rtl = this.get_text_direction() === Clutter.TextDirection.RTL;
+
+        const backdropBox = new Clutter.ActorBox();
+        backdropBox.set_size(allocWidth, allocHeight);
+        this._backdrop.allocate(backdropBox);
 
         const allocateBox = (actor, start, end) => {
             const childBox = new Clutter.ActorBox();
@@ -1170,6 +1195,18 @@ class Panel extends St.Widget {
             this.add_style_class_name(this._sessionStyle);
     }
 
+    // Only the wallpaper can be below the panel, unless it has the color of a
+    // window. The overview has a background of its own.
+    _updateBackdrop() {
+        this._backdrop.visible = Main.layoutManager.panelSide === St.Side.BOTTOM &&
+            this._shellSettings.get_boolean('blur-effects') &&
+            !this._color.active && !Main.overview.visible;
+        if (this._backdrop.visible)
+            this.add_style_class_name('blurred');
+        else
+            this.remove_style_class_name('blurred');
+    }
+
     _updateSide() {
         const {panelSide} = Main.layoutManager;
 
@@ -1183,6 +1220,8 @@ class Panel extends St.Widget {
             this._color.disable();
             this._contextMenu?.close();
         }
+
+        this._updateBackdrop();
 
         for (const role in this.statusArea)
             this._updateMenuSide(this.statusArea[role].menu);

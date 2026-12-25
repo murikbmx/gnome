@@ -207,6 +207,10 @@ $bottom_panel_padding: 2px;
     .panel-status-indicators-box > .system-status-icon { padding: 0 $bottom_panel_padding; }
   }
 
+  // the blurred wallpaper is below the tint, so there is no need for more
+  &.blurred { background-color: transparent; }
+  .panel-tint { background-color: transparentize($bottom_panel_bg_color, .35); }
+
   // the panel is dark in the light style as well
   @if $variant == 'light' {
     .panel-button {

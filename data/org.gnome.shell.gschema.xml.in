@@ -67,6 +67,13 @@
         Whether the panel takes the color of the window that is maximized next to it.
       </description>
     </key>
+    <key name="blur-effects" type="b">
+      <default>true</default>
+      <summary>Blur what is below the panel and the start menu</summary>
+      <description>
+        Whether the panel and the start menu are translucent and what is below them is blurred.
+      </description>
+    </key>
     <key name="favorite-apps" type="as">
       <default>
         @DASH_APPS@

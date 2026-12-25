@@ -249,6 +249,11 @@ export const LayoutManager = GObject.registerClass({
 
         global.stage.remove_child(global.window_group);
         this.uiGroup.add_child(global.window_group);
+        // It has no size of its own, and clones of empty actors can't be drawn
+        global.window_group.add_constraint(new Clutter.BindConstraint({
+            source: this.uiGroup,
+            coordinate: Clutter.BindCoordinate.SIZE,
+        }));
         global.connect('shutdown', () => {
             const monitorManager = global.backend.get_monitor_manager();
             monitorManager.disconnectObject(this);
