@@ -11,6 +11,7 @@ import Atk from 'gi://Atk';
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
+import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 
@@ -96,7 +97,9 @@ export class ShowDesktopButton extends PanelMenu.Button {
             return;
 
         const workspace = global.workspace_manager.get_active_workspace();
-        workspace.list_windows().filter(w => !w.minimized).forEach(window => {
+        const windows = workspace.list_windows().filter(w =>
+            !w.minimized && w.get_window_type() !== Meta.WindowType.DESKTOP);
+        windows.forEach(window => {
             // Fade the contents instead of the window actor, whose opacity
             // belongs to the window manager.
             const actor = window.get_compositor_private()?.get_first_child();

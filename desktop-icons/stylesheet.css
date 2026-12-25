@@ -1,0 +1,32 @@
+window.desktop-icons-window,
+window.desktop-icons-window > .icon-grid {
+  background: none;
+  box-shadow: none;
+}
+
+.desktop-icon {
+  padding: 2px;
+  border: 3px solid transparent;
+  border-radius: 10px;
+}
+
+.desktop-icon label {
+  color: white;
+  text-shadow: 0 0 3px black;
+}
+
+.desktop-icon:hover {
+  background-color: rgba(238, 238, 238, 0.2);
+}
+
+.desktop-icon.selected {
+  background-color: alpha(var(--accent-bg-color), 0.5);
+}
+
+window.desktop-icons-window:not(:backdrop) .desktop-icon.cursor {
+  border-color: alpha(var(--accent-bg-color), 0.8);
+}
+
+.desktop-icon.untrusted .icon {
+  filter: saturate(0.5) opacity(0.6);
+}
