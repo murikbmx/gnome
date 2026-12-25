@@ -13,6 +13,7 @@ import * as CtrlAltTab from './ctrlAltTab.js';
 import * as DND from './dnd.js';
 import * as PopupMenu from './popupMenu.js';
 import * as PanelMenu from './panelMenu.js';
+import {PanelColor} from './panelColor.js';
 import {QuickSettingsMenu, SystemIndicator} from './quickSettings.js';
 import * as Main from './main.js';
 import * as Util from '../misc/util.js';
@@ -666,6 +667,7 @@ export class Panel extends St.Widget {
         this.menuManager = new PopupMenu.PopupMenuManager(this);
 
         this._contextMenu = null;
+        this._color = new PanelColor(this);
         this._proximity = new PanelProximity(this, near => {
             if (near)
                 this.add_style_class_name('window-near');
@@ -966,9 +968,11 @@ export class Panel extends St.Widget {
         if (panelSide === St.Side.BOTTOM) {
             this.add_style_class_name('bottom');
             this._proximity.enable();
+            this._color.enable();
         } else {
             this.remove_style_class_name('bottom');
             this._proximity.disable();
+            this._color.disable();
             this._contextMenu?.close({animate: false});
         }
 
