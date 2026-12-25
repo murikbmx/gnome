@@ -13,6 +13,43 @@ desktop icons built into the shell. It is not an official GNOME or Debian packag
 **This branch, `gnome-48`, is for Debian 13 (trixie)** and is based on GNOME Shell
 48.7. The Debian packaging is in [`debian/`](debian).
 
+### Установка
+
+Только для **Debian 13 (trixie)**, amd64. На других версиях Debian пакеты не подойдут.
+
+1. Скачайте все файлы `.deb` со страницы [релизов](https://github.com/murikbmx/gnome/releases) для Debian 13 (trixie) в пустую папку.
+2. Откройте в этой папке терминал и выполните:
+
+   ```
+   sudo apt update
+   sudo apt install --reinstall ./*.deb
+   ```
+
+3. Выйдите из сеанса и войдите снова.
+
+Обновление GNOME Shell из Debian заменит эту сборку. Чтобы этого не случилось,
+выполните `sudo apt-mark hold gnome-shell gnome-shell-common gnome-shell-extension-prefs`. Обновления безопасности
+для этих пакетов тогда тоже не будут ставиться.
+
+Вернуть обычный GNOME Shell:
+
+```
+sudo apt-mark unhold gnome-shell gnome-shell-common gnome-shell-extension-prefs
+sudo apt install --allow-downgrades gnome-shell/trixie gnome-shell-common/trixie gnome-shell-extension-prefs/trixie
+```
+
+### Installation
+
+For **Debian 13 (trixie)**, amd64 only.
+
+1. Download all `.deb` files for Debian 13 (trixie) from the [releases](https://github.com/murikbmx/gnome/releases) into an empty directory.
+2. In that directory, run `sudo apt update`, then `sudo apt install --reinstall ./*.deb`.
+3. Log out and log in again.
+
+A GNOME Shell update from Debian replaces this build. To prevent that, run
+`sudo apt-mark hold gnome-shell gnome-shell-common gnome-shell-extension-prefs`; this also holds back security updates
+of these packages. To go back to the GNOME Shell of Debian, run the two commands above.
+
 The rest of this file is the original GNOME Shell README.
 
 ## About GNOME Shell
