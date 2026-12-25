@@ -42,6 +42,8 @@ const DOUBLE_CLICK_TIME = 450;
 const CYCLE_MEMORY_TIME = 3000;
 
 const INDICATOR_SIZE = 3;
+// The part of the width of the button that the indicator takes
+const INDICATOR_WIDTH_FACTOR = 0.3;
 const MAX_INDICATORS = 4;
 
 const DANCE_PERIOD = 3000;
@@ -687,7 +689,8 @@ class TaskbarAppIcon extends AppDisplay.AppIcon {
         if (!this.get_stage())
             return;
 
-        const [, width] = this.iconArea.get_preferred_width(-1);
+        const [, buttonWidth] = this.iconArea.get_preferred_width(-1);
+        const width = Math.round(buttonWidth * INDICATOR_WIDTH_FACTOR);
         const running = this._nWindows > 0;
         const focused = running && this._isFocused();
 
@@ -728,11 +731,11 @@ class TaskbarAppIcon extends AppDisplay.AppIcon {
                 drawPart(0, width, 1);
             } else {
                 // A darker part at the end stands for the other windows
-                const darkWidth = width * (focused ? 2 : 10) / 48;
-                const separatorWidth = width / 48;
+                const darkWidth = Math.max(width * (focused ? 2 : 10) / 48, 2 * scaleFactor);
+                const separatorWidth = scaleFactor;
                 const lightWidth = width - darkWidth - separatorWidth;
                 drawPart(0, lightWidth, 1);
-                drawPart(lightWidth, 1, 0.3);
+                drawPart(lightWidth, separatorWidth, 0.3);
                 drawPart(width - darkWidth, darkWidth, 0.7);
             }
         }
