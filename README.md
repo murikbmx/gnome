@@ -14,6 +14,43 @@ desktop icons built into the shell. It is not an official GNOME or Debian packag
 It has no `debian/` directory: the packages are built with the packaging of
 the `gnome-shell` source package in Debian testing.
 
+### Установка
+
+Только для **Debian testing**, amd64. На других версиях Debian пакеты не подойдут.
+
+1. Скачайте все файлы `.deb` со страницы [релизов](https://github.com/murikbmx/gnome/releases) для Debian testing в пустую папку.
+2. Откройте в этой папке терминал и выполните:
+
+   ```
+   sudo apt update
+   sudo apt install --reinstall ./*.deb
+   ```
+
+3. Выйдите из сеанса и войдите снова.
+
+Обновление GNOME Shell из Debian заменит эту сборку. Чтобы этого не случилось,
+выполните `sudo apt-mark hold gnome-shell gnome-shell-common`. Обновления безопасности
+для этих пакетов тогда тоже не будут ставиться.
+
+Вернуть обычный GNOME Shell:
+
+```
+sudo apt-mark unhold gnome-shell gnome-shell-common
+sudo apt install --allow-downgrades gnome-shell/testing gnome-shell-common/testing
+```
+
+### Installation
+
+For **Debian testing**, amd64 only.
+
+1. Download all `.deb` files for Debian testing from the [releases](https://github.com/murikbmx/gnome/releases) into an empty directory.
+2. In that directory, run `sudo apt update`, then `sudo apt install --reinstall ./*.deb`.
+3. Log out and log in again.
+
+A GNOME Shell update from Debian replaces this build. To prevent that, run
+`sudo apt-mark hold gnome-shell gnome-shell-common`; this also holds back security updates
+of these packages. To go back to the GNOME Shell of Debian, run the two commands above.
+
 The rest of this file is the original GNOME Shell README.
 
 ## About GNOME Shell
