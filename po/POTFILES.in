@@ -69,6 +69,12 @@ js/ui/search.js
 js/ui/searchController.js
 js/ui/shellEntry.js
 js/ui/shellMountOperation.js
+js/ui/showDesktopButton.js
+js/ui/startMenu.js
+js/ui/startMenu/items.js
+js/ui/startMenu/menus.js
+js/ui/startMenu/search.js
+js/ui/startMenu/view.js
 js/ui/status/accessibility.js
 js/ui/status/autoRotate.js
 js/ui/status/backgroundApps.js
@@ -76,7 +82,6 @@ js/ui/status/backlight.js
 js/ui/status/bluetooth.js
 js/ui/status/brightness.js
 js/ui/status/darkMode.js
-js/ui/status/doNotDisturb.js
 js/ui/status/dwellClick.js
 js/ui/status/keyboard.js
 js/ui/status/location.js
@@ -85,10 +90,12 @@ js/ui/status/nightLight.js
 js/ui/status/powerProfiles.js
 js/ui/status/remoteAccess.js
 js/ui/status/rfkill.js
+js/ui/status/screenshot.js
 js/ui/status/system.js
 js/ui/status/thunderbolt.js
 js/ui/status/volume.js
 js/ui/switchMonitor.js
+js/ui/taskbar.js
 js/ui/unlockDialog.js
 js/ui/welcomeDialog.js
 js/ui/windowAttentionHandler.js
