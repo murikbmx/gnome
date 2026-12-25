@@ -97,6 +97,7 @@
     <file>ui/padOsd.js</file>
     <file>ui/pageIndicators.js</file>
     <file>ui/panel.js</file>
+    <file>ui/panelColor.js</file>
     <file>ui/showDesktopButton.js</file>
     <file>ui/startMenu.js</file>
     <file>ui/startMenu/grid.js</file>
