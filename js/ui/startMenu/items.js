@@ -487,6 +487,8 @@ export const UserItem = GObject.registerClass(
 class StartMenuUserItem extends Item {
     _init(view, callback) {
         super._init(view, DisplayType.LIST, {
+            // Only as wide as the name, don't expand with the label
+            x_expand: false,
             y_align: Clutter.ActorAlign.CENTER,
         });
 
