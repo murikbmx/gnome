@@ -34,12 +34,6 @@ export const POWER_ACTIONS = {
     ],
     system: [
         {
-            property: 'can-suspend',
-            icon: 'media-playback-pause-symbolic',
-            getLabel: () => _('Suspend'),
-            activate: actions => actions.activateSuspend(),
-        },
-        {
             property: 'can-restart',
             icon: 'system-reboot-symbolic',
             getLabel: () => _('Restart…'),
