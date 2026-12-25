@@ -5,9 +5,10 @@
 This is a modified GNOME Shell **for Debian**, with a taskbar, start menu and
 desktop icons built into the shell. It is not an official GNOME or Debian package.
 
-| Branch | Debian release | GNOME Shell |
+| Branch | Release | GNOME Shell |
 | --- | --- | --- |
 | `gnome-48` | Debian 13 (trixie) | 48.7 |
+| `gnome-50` | Ubuntu 26.04 LTS | 50.7 |
 | `gnome-51` | Debian testing | 51.2 |
 
 **This branch, `gnome-51`, is for Debian testing** and is based on GNOME Shell 51.2.
@@ -28,6 +29,8 @@ the `gnome-shell` source package in Debian testing.
 
 3. Выйдите из сеанса и войдите снова.
 
+Вместе с оболочкой ставятся значки и папки всех цветов из Ubuntu 26.10 (пакет `yaru-theme-icon`).
+
 Обновление GNOME Shell из Debian заменит эту сборку. Чтобы этого не случилось,
 выполните `sudo apt-mark hold gnome-shell gnome-shell-common`. Обновления безопасности
 для этих пакетов тогда тоже не будут ставиться.
@@ -46,6 +49,8 @@ For **Debian testing**, amd64 only.
 1. Download all `.deb` files for Debian testing from the [releases](https://github.com/murikbmx/gnome/releases) into an empty directory.
 2. In that directory, run `sudo apt update`, then `sudo apt install --reinstall ./*.deb`.
 3. Log out and log in again.
+
+The icons and folders of Ubuntu 26.10, in all colors, are installed as well (`yaru-theme-icon`).
 
 A GNOME Shell update from Debian replaces this build. To prevent that, run
 `sudo apt-mark hold gnome-shell gnome-shell-common`; this also holds back security updates
