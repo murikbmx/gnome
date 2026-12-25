@@ -202,14 +202,21 @@ export class Menus {
         const uris = items.map(i => i.uri);
         const count = items.length;
         const single = count === 1;
-        const files = items.filter(i => !i.isHome);
+        const files = items.filter(i => !i.isSpecial);
         const onlyFiles = files.length === count;
         const menu = new Menu();
 
         menu.add(single ? _('Open') : _('Open All…'),
             () => items.forEach(i => i.open(Gdk.CURRENT_TIME)));
 
-        if (!item.isHome) {
+        if (single && item.isTrash) {
+            menu.addSeparator();
+            menu.add(_('Empty Trash…'), () => operations.emptyTrash(), !manager.trashEmpty);
+            this._popup(menu, window, x, y);
+            return;
+        }
+
+        if (!item.isSpecial) {
             menu.addFolder(_('Scripts'), this._scripts.entries,
                 name => name, file => this._runScript(file, files));
 

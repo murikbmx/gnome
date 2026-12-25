@@ -60,6 +60,13 @@
         load all extensions regardless of the versions they claim to support.
       </description>
     </key>
+    <key name="panel-adaptive-color" type="b">
+      <default>true</default>
+      <summary>Match the panel to maximized windows</summary>
+      <description>
+        Whether the panel takes the color of the window that is maximized next to it.
+      </description>
+    </key>
     <key name="favorite-apps" type="as">
       <default>
         @DASH_APPS@
@@ -419,6 +426,20 @@
       <summary>Show the home folder</summary>
       <description>
         Whether an icon for the home folder is shown on the desktop.
+      </description>
+    </key>
+    <key name="show-trash" type="b">
+      <default>true</default>
+      <summary>Show the trash</summary>
+      <description>
+        Whether an icon for the trash is shown on the desktop.
+      </description>
+    </key>
+    <key name="trash-position" type="s">
+      <default>''</default>
+      <summary>Position of the trash</summary>
+      <description>
+        Where the icon for the trash is, or an empty string for the bottom right corner.
       </description>
     </key>
     <key name="start-corner" type="s">

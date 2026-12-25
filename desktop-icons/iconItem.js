@@ -85,7 +85,7 @@ export class IconItem extends Gtk.Box {
         }, this);
     }
 
-    constructor(manager, file, info, isHome) {
+    constructor(manager, file, info, kind = null) {
         super({
             orientation: Gtk.Orientation.VERTICAL,
             accessible_role: Gtk.AccessibleRole.LIST_ITEM,
@@ -101,7 +101,10 @@ export class IconItem extends Gtk.Box {
 
         this.file = file;
         this.uri = file.get_uri();
-        this.isHome = isHome;
+        this.isHome = kind === 'home';
+        this.isTrash = kind === 'trash';
+        /** Whether this is not a file of the desktop folder */
+        this.isSpecial = kind !== null;
 
         /** The window and the grid cell the icon is in */
         this.window = null;
@@ -136,7 +139,9 @@ export class IconItem extends Gtk.Box {
         this.append(this._label);
 
         this.setInfo(info);
-        this.position = parsePosition(info.get_attribute_as_string(POSITION_ATTRIBUTE));
+        this.position = parsePosition(this.isTrash
+            ? manager.settings.get_string('trash-position')
+            : info.get_attribute_as_string(POSITION_ATTRIBUTE));
         this.dropPosition = parsePosition(info.get_attribute_as_string(DROP_POSITION_ATTRIBUTE));
         if (this.dropPosition)
             this.selected = true;
@@ -154,16 +159,17 @@ export class IconItem extends Gtk.Box {
         this.fileName = info.get_name();
         this.contentType = info.get_content_type() ?? 'application/octet-stream';
         this.isDirectory = info.get_file_type() === Gio.FileType.DIRECTORY;
-        this.size = info.get_size();
+        // The trash doesn't have all attributes
+        this.size = info.get_attribute_uint64('standard::size');
         this.modifiedTime = info.get_attribute_uint64('time::modified');
         this.canExecute = info.get_attribute_boolean('access::can-execute');
         this._mode = info.get_attribute_uint32('unix::mode');
-        this._isSymlink = info.get_is_symlink();
+        this._isSymlink = info.get_attribute_boolean('standard::is-symlink');
         // The type is the one of the target, unless there is none
         this.isBrokenLink = info.get_file_type() === Gio.FileType.SYMBOLIC_LINK;
 
         this._isDesktopFile = this.contentType === 'application/x-desktop';
-        this.appInfo = this._isDesktopFile && !this.isHome
+        this.appInfo = this._isDesktopFile && !this.isSpecial
             ? this._loadAppInfo()
             : null;
 
@@ -192,12 +198,14 @@ export class IconItem extends Gtk.Box {
     }
 
     get canRename() {
-        return !this.isHome && !this.trusted;
+        return !this.isSpecial && !this.trusted;
     }
 
     get displayName() {
         if (this.isHome)
             return _('Home');
+        if (this.isTrash)
+            return _('Trash');
         return this.trusted
             ? this.appInfo.get_name()
             : this._info.get_display_name();
@@ -244,7 +252,11 @@ export class IconItem extends Gtk.Box {
     savePosition(position) {
         this.position = position;
         this.dropPosition = null;
-        storePosition(this.file, position);
+        // The trash can't have metadata
+        if (this.isTrash)
+            this._manager.settings.set_string('trash-position', position.join(','));
+        else
+            storePosition(this.file, position);
     }
 
     // Icons don't react to clicks in the whole of their cell
@@ -300,7 +312,7 @@ export class IconItem extends Gtk.Box {
     }
 
     _updateEmblem() {
-        const untrusted = this._isDesktopFile && !this.isHome && !this.trusted;
+        const untrusted = this._isDesktopFile && !this.isSpecial && !this.trusted;
         if (untrusted)
             this.add_css_class('untrusted');
         else
@@ -366,7 +378,7 @@ export class IconItem extends Gtk.Box {
 
         const context = createLaunchContext(time);
 
-        if (this._isDesktopFile && !this.isHome) {
+        if (this._isDesktopFile && !this.isSpecial) {
             this._launch(context, uris);
             return;
         }

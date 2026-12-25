@@ -42,6 +42,7 @@ const FILE_CHOOSER_SCHEMA = 'org.gtk.gtk4.Settings.FileChooser';
 const REFRESH_DELAY = 150;
 const SEARCH_TIMEOUT = 1500;
 // How long to wait for a file to show up at the place it was dropped at
+const TRASH_ATTRIBUTES = `${FILE_ATTRIBUTES},trash::item-count`;
 const PENDING_POSITION_TIMEOUT = 60 * GLib.USEC_PER_SEC;
 
 const S_IWOTH = 0o002;
@@ -83,11 +84,14 @@ export class DesktopManager {
         this._searchTimeoutId = 0;
 
         this.writableByOthers = false;
+        this.trashEmpty = true;
+        this._trash = Gio.File.new_for_uri('trash:///');
 
         this._menus = new Menus(this);
 
         this._connectSettings();
         this._monitorFolder();
+        this._monitorTrash();
         this._refresh().catch(logError);
     }
 
@@ -122,6 +126,7 @@ export class DesktopManager {
             this._placeItems();
         });
         this.settings.connect('changed::show-home', () => this._queueRefresh());
+        this.settings.connect('changed::show-trash', () => this._queueRefresh());
         this.settings.connect('changed::show-link-emblem',
             () => this._items.forEach(i => i.updateIcon()));
         for (const key of ['keep-arranged', 'arrange-order', 'sort-special-folders']) {
@@ -206,6 +211,21 @@ export class DesktopManager {
             () => this._queueRefresh());
     }
 
+    _monitorTrash() {
+        try {
+            this._trashMonitor = this._trash.monitor_directory(Gio.FileMonitorFlags.NONE, null);
+            this._trashMonitor.connect('changed', (_monitor, _file, _otherFile, event) => {
+                console.debug(`Trash event ${event}`);
+                // Reading the trash may change its own attributes
+                if (event !== Gio.FileMonitorEvent.ATTRIBUTE_CHANGED &&
+                    event !== Gio.FileMonitorEvent.CHANGED)
+                    this._queueRefresh();
+            });
+        } catch (e) {
+            console.warn(`Failed to watch the trash: ${e.message}`);
+        }
+    }
+
     _queueRefresh() {
         if (this._refreshId)
             return;
@@ -244,7 +264,18 @@ export class DesktopManager {
             const home = Gio.File.new_for_path(GLib.get_home_dir());
             const info = await home.query_info_async(FILE_ATTRIBUTES,
                 Gio.FileQueryInfoFlags.NONE, GLib.PRIORITY_DEFAULT, null);
-            entries.push({file: home, info, isHome: true});
+            entries.push({file: home, info, kind: 'home'});
+        }
+
+        if (this.settings.get_boolean('show-trash')) {
+            try {
+                const info = await this._trash.query_info_async(TRASH_ATTRIBUTES,
+                    Gio.FileQueryInfoFlags.NONE, GLib.PRIORITY_DEFAULT, null);
+                this.trashEmpty = info.get_attribute_uint32('trash::item-count') === 0;
+                entries.push({file: this._trash, info, kind: 'trash'});
+            } catch (e) {
+                console.warn(`Failed to read the trash: ${e.message}`);
+            }
         }
 
         try {
@@ -262,7 +293,7 @@ export class DesktopManager {
                     break;
                 for (const info of infos) {
                     if (this._showHidden || !(info.get_is_hidden() || info.get_is_backup()))
-                        entries.push({file: enumerator.get_child(info), info, isHome: false});
+                        entries.push({file: enumerator.get_child(info), info});
                 }
             }
         } catch (e) {
@@ -283,12 +314,12 @@ export class DesktopManager {
             }
         }
 
-        for (const {file, info, isHome} of entries) {
+        for (const {file, info, kind} of entries) {
             const item = this._items.get(file.get_uri());
             if (item)
                 item.setInfo(info);
             else
-                this._items.set(file.get_uri(), new IconItem(this, file, info, isHome));
+                this._items.set(file.get_uri(), new IconItem(this, file, info, kind));
         }
 
         const now = GLib.get_monotonic_time();
@@ -342,6 +373,15 @@ export class DesktopManager {
             item.savePosition(window.getCellPosition(cell));
     }
 
+    // The trash is in the last corner of the screen until it is moved. It goes
+    // there first, so an icon with that position moves out of the way.
+    _placeTrash() {
+        const trash = [...this._items.values()].find(i => i.isTrash);
+        const window = this._windows.find(w => w.monitor.primary) ?? this._windows[0];
+        if (trash && !trash.position && !trash.dropPosition)
+            window.addItem(trash, window.getFirstFreeCell('bottom-right'));
+    }
+
     _placeAtCorner(item) {
         const primary = this._windows.find(w => w.monitor.primary);
         const window = [primary, ...this._windows].find(w => w && !w.isFull);
@@ -364,8 +404,10 @@ export class DesktopManager {
         }
 
         this._windows.forEach(w => w.clearCells());
+        this._placeTrash();
 
-        const items = [...this._items.values()];
+        const items = [...this._items.values()].filter(
+            i => !i.isTrash || i.position || i.dropPosition);
         items.filter(i => i.position).forEach(i => this._placeAt(i, i.position, false));
         items.filter(i => !i.position && i.dropPosition)
             .forEach(i => this._placeAt(i, i.dropPosition, true));
@@ -379,17 +421,17 @@ export class DesktopManager {
 
         this._windows.forEach(w => w.clearCells());
         if (!this.settings.get_boolean('sort-special-folders')) {
-            const home = items.find(i => i.isHome && i.position);
-            if (home)
-                this._placeAt(home, home.position, false);
-            items = items.filter(i => i !== home);
+            this._placeTrash();
+            const special = items.filter(i => i.isSpecial && i.position);
+            special.forEach(i => this._placeAt(i, i.position, false));
+            items = items.filter(i => !special.includes(i) && !i.isTrash);
         }
         items.forEach(i => this._placeAtCorner(i));
     }
 
     _arrange() {
         const byName = (a, b) => compareNames(a.displayName, b.displayName);
-        const getKindOrder = i => [i.isHome, i.appInfo !== null, i.isDirectory, true].indexOf(true);
+        const getKindOrder = i => [i.isSpecial, i.appInfo !== null, i.isDirectory, true].indexOf(true);
         const compare = {
             'name': byName,
             'descending-name': (a, b) => byName(b, a),
@@ -419,7 +461,7 @@ export class DesktopManager {
     }
 
     get _selectedFiles() {
-        return this.selectedItems.filter(i => !i.isHome);
+        return this.selectedItems.filter(i => !i.isSpecial);
     }
 
     get _cursorItem() {
@@ -440,7 +482,7 @@ export class DesktopManager {
     }
 
     selectAll() {
-        this._items.forEach(i => (i.selected = !i.isHome));
+        this._items.forEach(i => (i.selected = !i.isSpecial));
     }
 
     // Input
@@ -904,6 +946,12 @@ export class DesktopManager {
         if (target?.trusted) {
             drop.finish(Gdk.DragAction.COPY);
             target.open(Gdk.CURRENT_TIME, uris);
+            return;
+        }
+
+        if (target?.isTrash) {
+            drop.finish(action);
+            this.operations.trash(uris);
             return;
         }
 
