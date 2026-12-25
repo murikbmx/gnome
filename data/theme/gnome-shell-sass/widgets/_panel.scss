@@ -181,6 +181,7 @@ $panel_transition_duration: 250ms; // same as the overview transition duration
 
 // Panel at the bottom of the monitor
 $bottom_panel_bg_color: #303031;
+$bottom_panel_dark_fg_color: rgb(40, 40, 42);
 $bottom_panel_padding: 2px;
 
 #panelBox.bottom { padding: 0 8px; }
@@ -204,6 +205,26 @@ $bottom_panel_padding: 2px;
 
     .system-status-icon,
     .panel-status-indicators-box > .system-status-icon { padding: 0 $bottom_panel_padding; }
+  }
+
+  // the panel is dark in the light style as well
+  @if $variant == 'light' {
+    .panel-button {
+      @include panel_button($fg: $system_panel_fg_color);
+
+      &.clock-display {
+        @include panel_button($fg: $system_panel_fg_color, $highlighted_child: true, $child_class: '.clock');
+      }
+    }
+  }
+
+  // the panel has the color of a maximized window that is light
+  &.light-window .panel-button {
+    @include panel_button($fg: $bottom_panel_dark_fg_color);
+
+    &.clock-display {
+      @include panel_button($fg: $bottom_panel_dark_fg_color, $highlighted_child: true, $child_class: '.clock');
+    }
   }
 
   // the parts of the panel that take care of their own spacing
