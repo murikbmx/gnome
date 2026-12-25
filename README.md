@@ -1,5 +1,23 @@
 # GNOME Shell
 
+## Debian build with a Windows-style desktop
+
+This is a modified GNOME Shell **for Debian**, with a taskbar, start menu and
+desktop icons built into the shell. It is not an official GNOME or Debian package.
+
+| Branch | Debian release | GNOME Shell |
+| --- | --- | --- |
+| `gnome-48` | Debian 13 (trixie) | 48.7 |
+| `gnome-51` | Debian testing | 51.2 |
+
+**This branch, `gnome-51`, is for Debian testing** and is based on GNOME Shell 51.2.
+It has no `debian/` directory: the packages are built with the packaging of
+the `gnome-shell` source package in Debian testing.
+
+The rest of this file is the original GNOME Shell README.
+
+## About GNOME Shell
+
 GNOME Shell provides core user interface functions for the GNOME desktop,
 like switching to windows and launching applications. GNOME Shell takes
 advantage of the capabilities of modern graphics hardware and introduces
