@@ -12,6 +12,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-only
 
+import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 import Meta from 'gi://Meta';
@@ -19,9 +20,16 @@ import Shell from 'gi://Shell';
 import St from 'gi://St';
 
 import * as Config from '../misc/config.js';
+import {BlurBackdrop} from './blurBackdrop.js';
 import * as Main from './main.js';
 
 Gio._promisify(Gio.OutputStream.prototype, 'write_all_async');
+
+const MENU_BLUR_RADIUS = 80;
+// The same as in desktop-icons/stylesheet.css
+const MENU_CORNER_RADIUS = 8;
+// The same as in desktop-icons/menus.js, it is only used on X11
+const MENU_TITLE = 'gnome-shell-desktop-icons-menu';
 
 const MIN_RESTART_DELAY = 1000;
 const MAX_RESTART_DELAY = 60000;
@@ -238,6 +246,21 @@ export class DesktopIcons {
         if (!this._ownsWindow(window))
             return;
 
+        const addBackdrop = () => {
+            if (this._isMenu(window))
+                this._addMenuBackdrop(window);
+        };
+        // The type and the parent of a popup aren't known before it is shown.
+        // On X11 it is visible already, and there is no signal for that.
+        if (window.is_override_redirect()) {
+            global.compositor.get_laters().add(Meta.LaterType.BEFORE_REDRAW, () => {
+                addBackdrop();
+                return GLib.SOURCE_REMOVE;
+            });
+            return;
+        }
+        window.connectObject('shown', addBackdrop, this);
+
         // The program has dialogs as well. The title is what tells its desktop
         // windows from those, it is set after the window has been created but
         // before it is shown.
@@ -247,6 +270,73 @@ export class DesktopIcons {
                     window.disconnect(id);
             });
         }
+    }
+
+    _isMenu(window) {
+        // On X11 neither the type nor the parent is known, so the program
+        // gives its menus a title
+        if (!this._client)
+            return window.is_override_redirect() && window.title === MENU_TITLE;
+
+        if (window.get_window_type() !== Meta.WindowType.DROPDOWN_MENU)
+            return false;
+
+        // The parent of a submenu is another menu
+        let parent = window.get_transient_for();
+        while (parent && !this._windows.has(parent))
+            parent = parent.get_transient_for();
+        return !!parent;
+    }
+
+    // What the backdrop of a menu consists of. The menu itself can't be a part
+    // of it. It is in the window group on Wayland, and above it on X11.
+    _getActorsBelowMenu(actor) {
+        const isBelow = a => a !== actor && a.visible;
+        if (this._client)
+            return global.window_group.get_children().filter(isBelow);
+
+        const menus = global.top_window_group.get_children().filter(
+            a => isBelow(a) && a.meta_window && this._isMenu(a.meta_window));
+        return [global.window_group, ...menus];
+    }
+
+    // The menus are windows of the program, that are translucent when the
+    // setting is enabled
+    _addMenuBackdrop(window) {
+        const actor = window.get_compositor_private();
+        if (!actor || !global.settings.get_boolean('blur-effects'))
+            return;
+
+        const backdrop = new BlurBackdrop({
+            sources: this._getActorsBelowMenu(actor),
+            blurRadius: MENU_BLUR_RADIUS,
+            cornerRadius: MENU_CORNER_RADIUS,
+        });
+        actor.insert_child_at_index(backdrop, 0);
+
+        actor.connectObject('notify::allocation',
+            () => backdrop.updateOffset(), backdrop);
+
+        // On X11 the window has no shadow, see desktop-icons/stylesheet.css
+        if (!this._client) {
+            backdrop.add_constraint(new Clutter.BindConstraint({
+                source: actor,
+                coordinate: Clutter.BindCoordinate.SIZE,
+            }));
+            return;
+        }
+
+        const update = () => {
+            const frame = window.get_frame_rect();
+            const buffer = window.get_buffer_rect();
+            backdrop.set_position(frame.x - buffer.x, frame.y - buffer.y);
+            backdrop.set_size(frame.width, frame.height);
+            backdrop.updateOffset();
+        };
+        window.connectObject(
+            'size-changed', update,
+            'position-changed', update, backdrop);
+        update();
     }
 
     _adoptWindow(window) {

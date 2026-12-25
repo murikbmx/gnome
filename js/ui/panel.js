@@ -866,7 +866,7 @@ class Panel extends St.Widget {
         this._contextMenu = null;
         this._color = new PanelColor(this, () => this._updateBackdrop());
         this._backdrop = new BlurBackdrop({
-            source: Main.layoutManager._backgroundGroup,
+            sources: [Main.layoutManager._backgroundGroup],
             blurRadius: BACKDROP_BLUR_RADIUS,
             cornerRadius: BACKDROP_CORNER_RADIUS,
             tintClass: 'panel-tint',

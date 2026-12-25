@@ -1114,6 +1114,14 @@ export class PopupMenu extends PopupMenuBase {
         this._blurEnabled = true;
     }
 
+    _getBackdropSources() {
+        // The menu may be opened from another one, which is below it then
+        let parent = this.sourceActor;
+        while (parent && !(parent instanceof BoxPointer.BoxPointer))
+            parent = parent.get_parent();
+        return parent ? [global.window_group, parent] : [global.window_group];
+    }
+
     _updateBackdrop() {
         if (!this._blurEnabled)
             return;
@@ -1124,7 +1132,7 @@ export class PopupMenu extends PopupMenuBase {
 
         if (visible && !this._backdrop) {
             this._backdrop = new BlurBackdrop({
-                source: global.window_group,
+                sources: this._getBackdropSources(),
                 blurRadius: BACKDROP_BLUR_RADIUS,
             });
             this._boxPointer.setBackdrop(this._backdrop);

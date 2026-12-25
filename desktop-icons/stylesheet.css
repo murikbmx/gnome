@@ -30,3 +30,22 @@ window.desktop-icons-window:not(:backdrop) .desktop-icon.cursor {
 .desktop-icon.untrusted .icon {
   filter: saturate(0.5) opacity(0.6);
 }
+
+/* The shell blurs what is below all popups of this window, in a rectangle
+   with rounded corners. So they all need the same corners, and no arrow. */
+.desktop-icons-window.blurred popover > contents,
+.desktop-icons-window.blurred tooltip,
+tooltip.background {
+  border-radius: 8px;
+}
+
+.desktop-icons-window.blurred popover.menu > contents {
+  background-color: alpha(var(--popover-bg-color), 0.72);
+}
+
+/* On X11 the shadow would be a part of the window, and the shell doesn't know
+   how large it is */
+.desktop-icons-window.x11.blurred popover.menu > contents {
+  border: 1px solid alpha(currentColor, 0.12);
+  box-shadow: none;
+}

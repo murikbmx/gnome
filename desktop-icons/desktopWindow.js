@@ -27,6 +27,7 @@ import Gsk from 'gi://Gsk?version=4.0';
 import Gtk from 'gi://Gtk?version=4.0';
 
 import {clamp} from './util.js';
+import {isX11} from './x11.js';
 
 const SPACING = 2;
 
@@ -135,6 +136,19 @@ export class DesktopWindow extends Gtk.Window {
 
         this._manager = manager;
         this._items = [];
+
+        // The shell blurs what is below the menus
+        const updateBlur = () => {
+            if (manager.shellSettings.get_boolean('blur-effects'))
+                this.add_css_class('blurred');
+            else
+                this.remove_css_class('blurred');
+        };
+        const blurId = manager.shellSettings.connect('changed::blur-effects', updateBlur);
+        this.connect('destroy', () => manager.shellSettings.disconnect(blurId));
+        updateBlur();
+        if (isX11())
+            this.add_css_class('x11');
 
         this.grid = new IconGrid();
         this.grid.getItemRect = item => {

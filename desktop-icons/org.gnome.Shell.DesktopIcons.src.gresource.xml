@@ -14,6 +14,7 @@
     <file>menus.js</file>
     <file>thumbnails.js</file>
     <file>util.js</file>
+    <file>x11.js</file>
 
     <file>misc/config.js</file>
   </gresource>

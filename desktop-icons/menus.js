@@ -30,7 +30,10 @@ import {gettext as _, ngettext} from 'gettext';
 import {FolderMenu} from './folderMenu.js';
 import {chooseFolder, showOpenWithDialog} from './dialogs.js';
 import {createLaunchContext, launchTerminal, spawn, splitExtension} from './util.js';
+import {isX11, setX11Title} from './x11.js';
 
+// The same as in js/ui/desktopIcons.js
+const MENU_TITLE = 'gnome-shell-desktop-icons-menu';
 const SCRIPTS_DIR = ['nautilus', 'scripts'];
 
 // A menu model together with the actions of its items
@@ -98,6 +101,16 @@ export class Menus {
             info => info.get_attribute_boolean('access::can-execute'));
     }
 
+    // The shell can't tell menus from other popups on X11. The submenus are
+    // popovers of their own, in the one they belong to.
+    _markMenus(widget) {
+        if (widget instanceof Gtk.PopoverMenu)
+            widget.connect('realize', () => setX11Title(widget.get_surface(), MENU_TITLE));
+
+        for (let child = widget.get_first_child(); child; child = child.get_next_sibling())
+            this._markMenus(child);
+    }
+
     _popup(menu, window, x, y) {
         const {grid} = window;
         const popover = Gtk.PopoverMenu.new_from_model_full(menu.model,
@@ -118,6 +131,8 @@ export class Menus {
                 return GLib.SOURCE_REMOVE;
             });
         });
+        if (isX11())
+            this._markMenus(popover);
         grid.addPopover(popover);
         popover.popup();
     }
