@@ -131,6 +131,7 @@ export class ButtonMenu extends PopupMenu.PopupMenu {
         super(sourceActor, 0.5, St.Side.TOP);
 
         this.actor.add_style_class_name('app-menu start-menu-popup');
+        this.enableBlur();
         Main.uiGroup.add_child(this.actor);
         this.actor.hide();
 
