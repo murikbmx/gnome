@@ -113,9 +113,9 @@ export class PowerMenu extends PopupMenu.PopupMenu {
         updateHeader();
     }
 
-    open(params) {
+    open(animate) {
         this._systemActions.forceUpdate();
-        return super.open(params);
+        super.open(animate);
     }
 
     _onKeyPress() {
@@ -223,9 +223,9 @@ export class StartAppMenu extends AppMenu {
             item === this._desktopItem;
     }
 
-    open(params) {
+    open(animate) {
         this._updateDesktopItem().catch(logError);
-        return super.open(params);
+        super.open(animate);
     }
 
     _updatePinItem() {

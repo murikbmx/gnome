@@ -1,3 +1,14 @@
+gnome-shell (50.7-0ubuntu0+win1) UNRELEASED; urgency=medium
+
+  * New upstream release
+  * Windows-style desktop built into the shell
+  * debian/patches: Drop patches that are included in 50.7, the authd support
+    and the change of the icon grid, which don't apply to it. Refresh others
+  * debian/ubuntu-session-mods: Use the theme, panel, tray and desktop icons
+    of the shell instead of Yaru and the Ubuntu extensions
+
+ -- local <local@localhost>  Fri, 25 Dec 2026 22:00:00 +0000
+
 gnome-shell (50.1-0ubuntu1.5) resolute-security; urgency=medium
 
   * SECURITY UPDATE: DoS via OOB read in search provider icon

@@ -24,10 +24,10 @@ Bug-Ubuntu: https://launchpad.net/bugs/2147922
  1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/js/ui/ctrlAltTab.js b/js/ui/ctrlAltTab.js
-index 028bafb..618cf3e 100644
+index 1d8163f..df8e49d 100644
 --- a/js/ui/ctrlAltTab.js
 +++ b/js/ui/ctrlAltTab.js
-@@ -54,10 +54,14 @@ export class CtrlAltTabManager {
+@@ -56,10 +56,14 @@ export class CtrlAltTabManager {
      }
  
      focusGroup(item, timestamp) {

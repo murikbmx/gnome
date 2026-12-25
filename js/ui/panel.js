@@ -11,6 +11,7 @@ import St from 'gi://St';
 
 import * as Config from '../misc/config.js';
 import {BlurBackdrop} from './blurBackdrop.js';
+import * as BoxPointer from './boxpointer.js';
 import * as CtrlAltTab from './ctrlAltTab.js';
 import * as DND from './dnd.js';
 import * as PopupMenu from './popupMenu.js';
@@ -581,7 +582,7 @@ class PanelContextMenu extends PopupMenu.PopupMenu {
 
         this._addAppItem(_('Terminal'),
             ['org.gnome.Terminal.desktop', 'org.gnome.Console.desktop', 'org.gnome.Ptyxis.desktop']);
-        this._addAppItem(_('System Monitor'), ['org.gnome.SystemMonitor.desktop']);
+        this._addAppItem(_('System Monitor'), ['org.gnome.SystemMonitor.desktop', 'net.nokyan.Resources.desktop']);
         this._addAppItem(_('Files'), ['org.gnome.Nautilus.desktop']);
         this.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
         this._addAppItem(_('Settings'), ['org.gnome.Settings.desktop']);
@@ -622,7 +623,7 @@ class PanelContextMenu extends PopupMenu.PopupMenu {
         this._showDesktopItem.label.text = this._panel.statusArea.showDesktop?.canRestore
             ? _('Restore Windows') : _('Show Desktop');
         Main.layoutManager.setDummyCursorGeometry(x, y, 0, 0);
-        this.open();
+        this.open(BoxPointer.PopupAnimation.FULL);
     }
 }
 
@@ -993,7 +994,7 @@ class Panel extends St.Widget {
             this.remove_style_class_name('bottom');
             this._proximity.disable();
             this._color.disable();
-            this._contextMenu?.close({animate: false});
+            this._contextMenu?.close();
         }
 
         this._updateBackdrop();

@@ -112,6 +112,7 @@ schema = configure_file(
 install_data(
   '00_org.gnome.shell.gschema.override',
   '10_org.gnome.shell.windows-style.gschema.override',
+  '20_org.gnome.shell.windows-style-ubuntu.gschema.override',
   install_dir: schemadir
 )
 

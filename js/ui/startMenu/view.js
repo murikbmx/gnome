@@ -10,6 +10,7 @@ import GObject from 'gi://GObject';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 
+import * as BoxPointer from '../boxpointer.js';
 import * as Main from '../main.js';
 import * as PopupMenu from '../popupMenu.js';
 import * as Screenshot from '../screenshot.js';
@@ -31,6 +32,7 @@ const SHORTCUT_APPS = [
     'org.gnome.Nautilus.desktop',
     'org.gnome.Settings.desktop',
     'org.gnome.Terminal.desktop',
+    'org.gnome.Ptyxis.desktop',
 ];
 
 const TOOLTIP_DELAY = 750;
@@ -98,7 +100,7 @@ class LetterMenu extends PopupMenu.PopupMenu {
                 can_focus: true,
             });
             button.connect('clicked', () => {
-                this.close();
+                this.close(BoxPointer.PopupAnimation.FULL);
                 this._view.scrollToHeader(header);
             });
             this._grid.layout_manager.attach(button,
@@ -107,14 +109,14 @@ class LetterMenu extends PopupMenu.PopupMenu {
         }
     }
 
-    open(params) {
+    open(animate) {
         const extents = this._view.get_transformed_extents();
         const [, , , height] = this.actor.get_preferred_size();
         this._anchor.set_position(
             Math.round(extents.origin.x + extents.size.width / 2),
             Math.round(extents.origin.y + (extents.size.height - height) / 2));
 
-        return super.open(params);
+        super.open(animate);
     }
 
     destroy() {
@@ -378,7 +380,6 @@ export const StartMenuView = GObject.registerClass({
 
     // Prepare for being shown
     reset() {
-        this._entry.clutter_text.set_input_interceptor(this);
         this._syncStale();
         this._entry.text = '';
         this._showPinnedApps();
@@ -387,9 +388,8 @@ export const StartMenuView = GObject.registerClass({
 
     // Called when the menu was closed
     menuClosed() {
-        this._entry.clutter_text.set_input_interceptor(null);
         this.hideTooltip();
-        this.contextMenuManager.activeMenu?.close();
+        this.contextMenuManager.activeMenu?.close(BoxPointer.PopupAnimation.FULL);
     }
 
     get searchActive() {
@@ -528,7 +528,7 @@ export const StartMenuView = GObject.registerClass({
             child: box,
             x_expand: true,
         });
-        header.connect('clicked', () => this._letterMenu.open());
+        header.connect('clicked', () => this._letterMenu.open(BoxPointer.PopupAnimation.FULL));
         return header;
     }
 
@@ -728,9 +728,25 @@ export const StartMenuView = GObject.registerClass({
 
         const direction = this._getDirection(symbol);
         if (direction === null)
-            return Clutter.EVENT_PROPAGATE;
+            return this._startTyping(Clutter.get_current_event());
 
         this._navigateFromStart(direction);
+        return Clutter.EVENT_STOP;
+    }
+
+    // Text goes to the entry, even if that isn't focused
+    _startTyping(event) {
+        const state = event.get_state() & Clutter.ModifierType.MODIFIER_MASK &
+            ~(Clutter.ModifierType.SHIFT_MASK | Clutter.ModifierType.LOCK_MASK |
+              Clutter.ModifierType.MOD2_MASK | Clutter.ModifierType.MOD5_MASK);
+        const unicode = event.get_key_unicode();
+        if (state !== 0 || !unicode || !/[^\p{Cc}\s]/u.test(unicode))
+            return Clutter.EVENT_PROPAGATE;
+
+        const text = this._entry.clutter_text;
+        text.grab_key_focus();
+        text.set_selection(-1, -1);
+        text.event(event, false);
         return Clutter.EVENT_STOP;
     }
 

@@ -20,6 +20,7 @@ import St from 'gi://St';
 import * as AppDisplay from './appDisplay.js';
 import * as AppFavorites from './appFavorites.js';
 import * as AppMenu from './appMenu.js';
+import * as BoxPointer from './boxpointer.js';
 import * as Dash from './dash.js';
 import * as DND from './dnd.js';
 import * as Main from './main.js';
@@ -549,14 +550,14 @@ class TaskbarAppIcon extends AppDisplay.AppIcon {
                     this._onMenuPoppedDown();
             });
             Main.overview.connectObject('hiding',
-                () => this._menu.close({animate: false}), this);
+                () => this._menu.close(), this);
 
             Main.uiGroup.add_child(this._menu.actor);
             this._menuManager.addMenu(this._menu);
         }
 
         this.emit('menu-state-changed', true);
-        this._menu.open();
+        this._menu.open(BoxPointer.PopupAnimation.FULL);
 
         return false;
     }

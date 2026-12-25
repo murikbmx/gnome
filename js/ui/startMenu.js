@@ -6,6 +6,7 @@ import Clutter from 'gi://Clutter';
 import GObject from 'gi://GObject';
 import St from 'gi://St';
 
+import * as BoxPointer from './boxpointer.js';
 import * as Main from './main.js';
 import * as PanelMenu from './panelMenu.js';
 import * as PopupMenu from './popupMenu.js';
@@ -26,7 +27,7 @@ class StartMenu extends PopupMenu.PopupMenu {
         this.enableBlur();
 
         this.view = new StartMenuView(pinnedApps, newApps);
-        this.view.connect('close-requested', () => this.close());
+        this.view.connect('close-requested', () => this.close(BoxPointer.PopupAnimation.FULL));
         this.box.add_child(this.view);
     }
 
@@ -46,41 +47,45 @@ class StartMenu extends PopupMenu.PopupMenu {
         this.view.style = `height: ${Math.min(MENU_HEIGHT, maxHeight)}px;`;
     }
 
-    open(params) {
+    open(animate) {
         if (this.isOpen)
-            return false;
-
+            return;
 
         this.view.reset();
         this._updateHeight();
 
-        if (!super.open(params))
-            return false;
+        super.open(animate);
 
         this.view.grab_key_focus();
-        return true;
     }
 
-    close(params) {
-        if (!super.close(params))
-            return false;
+    close(animate) {
+        const wasOpen = this.isOpen;
 
-        this.view.menuClosed();
-        return true;
+        super.close(animate);
+
+        if (wasOpen)
+            this.view.menuClosed();
+    }
+
+    _onKeyPress() {
+        // The button already handles activation
+        return Clutter.EVENT_PROPAGATE;
     }
 }
 
 class StartMenuManager extends MenuManager {
-    _keyPress() {
-        const [, symbol] = this._keyController.get_key();
+    _onCapturedEvent(actor, event) {
         const view = this.activeMenu?.view;
 
-        if (symbol === Clutter.KEY_Escape && view?.searchActive) {
+        if (event.type() === Clutter.EventType.KEY_PRESS &&
+            event.get_key_symbol() === Clutter.KEY_Escape &&
+            view?.searchActive) {
             view.clearSearch();
             return Clutter.EVENT_STOP;
         }
 
-        return super._keyPress();
+        return super._onCapturedEvent(actor, event);
     }
 }
 
@@ -91,7 +96,6 @@ class StartMenuButton extends PanelMenu.Button {
 
         // The menus are not part of the panel's menu manager
         // to not open them by moving the pointer over the panel
-        this.remove_action(this._keyController);
         this.menu.destroy();
         this.menu = null;
 
@@ -127,6 +131,16 @@ class StartMenuButton extends PanelMenu.Button {
         this.connect('popup-menu', () => this._toggle(this._buttonMenu));
     }
 
+    vfunc_key_press_event(event) {
+        const symbol = event.get_key_symbol();
+        if (symbol === Clutter.KEY_Return || symbol === Clutter.KEY_space) {
+            this.toggleMenu();
+            return Clutter.EVENT_STOP;
+        }
+
+        return super.vfunc_key_press_event(event);
+    }
+
     /**
      * Open or close the start menu
      */
@@ -136,11 +150,11 @@ class StartMenuButton extends PanelMenu.Button {
 
     _toggle(menu) {
         if (menu.isOpen) {
-            menu.close();
+            menu.close(BoxPointer.PopupAnimation.FULL);
             return;
         }
 
-        Main.panel.menuManager.activeMenu?.close();
+        Main.panel.menuManager.activeMenu?.close(BoxPointer.PopupAnimation.FULL);
 
         // The panel is hidden while there is a fullscreen window
         const {panelBox} = Main.layoutManager;
@@ -150,7 +164,7 @@ class StartMenuButton extends PanelMenu.Button {
         }
 
         this._updateArrowSide(menu);
-        menu.open();
+        menu.open(BoxPointer.PopupAnimation.FULL);
     }
 
     _updateArrowSide(menu) {
@@ -177,8 +191,8 @@ class StartMenuButton extends PanelMenu.Button {
     }
 
     vfunc_hide() {
-        this._startMenu?.close({animate: false});
-        this._buttonMenu?.close({animate: false});
+        this._startMenu?.close();
+        this._buttonMenu?.close();
         super.vfunc_hide();
     }
 

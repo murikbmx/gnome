@@ -11,7 +11,7 @@ Origin: https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/4284
  2 files changed, 7 insertions(+), 10 deletions(-)
 
 diff --git a/js/ui/background.js b/js/ui/background.js
-index 8efdda0..f41c178 100644
+index 25b4f18..c0ddc53 100644
 --- a/js/ui/background.js
 +++ b/js/ui/background.js
 @@ -108,7 +108,7 @@ import * as LoginManager from '../misc/loginManager.js';
@@ -24,10 +24,10 @@ index 8efdda0..f41c178 100644
  const BACKGROUND_SCHEMA = 'org.gnome.desktop.background';
  const PRIMARY_COLOR_KEY = 'primary-color';
 diff --git a/js/ui/magnifier.js b/js/ui/magnifier.js
-index 4536436..9d5cb7f 100644
+index caa1d33..c5fba68 100644
 --- a/js/ui/magnifier.js
 +++ b/js/ui/magnifier.js
-@@ -797,7 +797,6 @@ class ZoomRegion {
+@@ -824,7 +824,6 @@ class ZoomRegion {
          this._contrast = {r: NO_CHANGE, g: NO_CHANGE, b: NO_CHANGE};
  
          this._magView = null;
@@ -35,7 +35,7 @@ index 4536436..9d5cb7f 100644
          this._uiGroupClone = null;
          this._mouseSourceActor = mouseSourceActor;
          this._mouseActor  = null;
-@@ -1492,23 +1491,23 @@ class ZoomRegion {
+@@ -1521,23 +1520,23 @@ class ZoomRegion {
  
      _createActors() {
          // Add a group to clip the contents of the magnified view.
@@ -65,7 +65,7 @@ index 4536436..9d5cb7f 100644
          // Clone the group that contains all of UI on the screen.  This is the
          // chrome, the windows, etc.
          this._uiGroupClone = new Clutter.Clone({
-@@ -1548,7 +1547,6 @@ class ZoomRegion {
+@@ -1577,7 +1576,6 @@ class ZoomRegion {
          this._magShaderEffects = null;
          this._magView.destroy();
          this._magView = null;
@@ -73,7 +73,7 @@ index 4536436..9d5cb7f 100644
          this._uiGroupClone = null;
          this._mouseActor = null;
          this._crossHairsActor = null;
-@@ -1834,7 +1832,6 @@ class ZoomRegion {
+@@ -1864,7 +1862,6 @@ class ZoomRegion {
      }
  
      _monitorsChanged() {

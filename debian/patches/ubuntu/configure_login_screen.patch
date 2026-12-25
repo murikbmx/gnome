@@ -94,7 +94,7 @@ index 0000000..ee8b3a2
 +  </schema>
 +</schemalist>
 diff --git a/data/meson.build b/data/meson.build
-index bc1c6ab..6db8b56 100644
+index 054f004..d04025f 100644
 --- a/data/meson.build
 +++ b/data/meson.build
 @@ -109,6 +109,12 @@ schema = configure_file(
@@ -107,10 +107,10 @@ index bc1c6ab..6db8b56 100644
 +  configuration: schemaconf,
 +  install_dir: schemadir
 +)
- install_data('00_org.gnome.shell.gschema.override', install_dir: schemadir)
- 
- if have_systemd
-@@ -129,7 +135,7 @@ endif
+ install_data(
+   '00_org.gnome.shell.gschema.override',
+   '10_org.gnome.shell.windows-style.gschema.override',
+@@ -134,7 +140,7 @@ endif
  
  # for unit tests - gnome.compile_schemas() only looks in srcdir
  compiled_schemas = custom_target('compile-schemas',
@@ -120,7 +120,7 @@ index bc1c6ab..6db8b56 100644
    command: [find_program('glib-compile-schemas'), '--strict', data_builddir],
  )
 diff --git a/js/ui/background.js b/js/ui/background.js
-index c22dc5f..8efdda0 100644
+index 1420b26..25b4f18 100644
 --- a/js/ui/background.js
 +++ b/js/ui/background.js
 @@ -535,7 +535,11 @@ export const SystemBackground = GObject.registerClass({
@@ -136,7 +136,7 @@ index c22dc5f..8efdda0 100644
                  backgroundColor = dummyBgActor.get_theme_node().get_background_color();
                  dummyBgActor.destroy();
 diff --git a/js/ui/screenShield.js b/js/ui/screenShield.js
-index d318b1d..cfee34a 100644
+index 009b850..11fcfa3 100644
 --- a/js/ui/screenShield.js
 +++ b/js/ui/screenShield.js
 @@ -31,6 +31,12 @@ const DISABLE_LOCK_KEY = 'disable-lock-screen';

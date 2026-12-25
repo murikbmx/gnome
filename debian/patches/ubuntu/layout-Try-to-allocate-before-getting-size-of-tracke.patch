@@ -21,11 +21,11 @@ Last-Update: 2021-04-07
  1 file changed, 1 insertion(+)
 
 diff --git a/js/ui/layout.js b/js/ui/layout.js
-index b2d62f6..c0ac605 100644
+index 4c42b36..a0912da 100644
 --- a/js/ui/layout.js
 +++ b/js/ui/layout.js
-@@ -1079,6 +1079,7 @@ export const LayoutManager = GObject.registerClass({
-             if (!actorData.affectsStruts)
+@@ -1133,6 +1133,7 @@ export const LayoutManager = GObject.registerClass({
+             if (!monitor)
                  continue;
  
 +            actorData.actor.get_allocation_box();

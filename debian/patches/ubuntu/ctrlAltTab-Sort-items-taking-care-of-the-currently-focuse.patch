@@ -23,10 +23,10 @@ Bug-Ubuntu: https://bugs.launchpad.net/ubuntu/+source/gnome-shell/+bug/2148587
  1 file changed, 19 insertions(+), 2 deletions(-)
 
 diff --git a/js/ui/ctrlAltTab.js b/js/ui/ctrlAltTab.js
-index 3a2b3ab..03f8c44 100644
+index d9c4fb3..773d40e 100644
 --- a/js/ui/ctrlAltTab.js
 +++ b/js/ui/ctrlAltTab.js
-@@ -62,7 +62,17 @@ export class CtrlAltTabManager {
+@@ -64,7 +64,17 @@ export class CtrlAltTabManager {
      // and everything else in between, sorted by X coordinate, so that
      // they will have the same left-to-right ordering in the
      // Ctrl-Alt-Tab dialog as they do onscreen.
@@ -45,7 +45,7 @@ index 3a2b3ab..03f8c44 100644
          if (a.sortGroup !== b.sortGroup)
              return a.sortGroup - b.sortGroup;
  
-@@ -87,6 +97,9 @@ export class CtrlAltTabManager {
+@@ -89,6 +99,9 @@ export class CtrlAltTabManager {
                  focusCallback: timestamp => this._focusWindows(timestamp),
                  iconName: 'shell-focus-windows-symbolic',
                  sortGroup: SortGroup.TOP,
@@ -55,7 +55,7 @@ index 3a2b3ab..03f8c44 100644
              });
          }
  
-@@ -111,6 +124,7 @@ export class CtrlAltTabManager {
+@@ -113,6 +126,7 @@ export class CtrlAltTabManager {
                      focusCallback: timestamp => {
                          Main.activateWindow(windows[i], timestamp);
                      },
@@ -63,7 +63,7 @@ index 3a2b3ab..03f8c44 100644
                      iconActor: icon,
                      iconName,
                      sortGroup: SortGroup.MIDDLE,
-@@ -121,7 +135,10 @@ export class CtrlAltTabManager {
+@@ -123,7 +137,10 @@ export class CtrlAltTabManager {
          if (!items.length)
              return;
  

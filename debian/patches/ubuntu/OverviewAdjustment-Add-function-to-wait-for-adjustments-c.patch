@@ -17,7 +17,7 @@ Bug-Ubuntu: https://bugs.launchpad.net/ubuntu/+source/gnome-shell/+bug/2148587
  1 file changed, 27 insertions(+)
 
 diff --git a/js/ui/overviewControls.js b/js/ui/overviewControls.js
-index 1351681..5f951ab 100644
+index 6300d22..79178cd 100644
 --- a/js/ui/overviewControls.js
 +++ b/js/ui/overviewControls.js
 @@ -16,6 +16,7 @@ import * as WindowManager from './windowManager.js';
@@ -28,7 +28,7 @@ index 1351681..5f951ab 100644
  import {STARTUP_ANIMATION_TIME} from './layout.js';
  
  export const SMALL_WORKSPACE_RATIO = 0.15;
-@@ -307,6 +308,32 @@ export const OverviewAdjustment = GObject.registerClass({
+@@ -309,6 +310,32 @@ export const OverviewAdjustment = GObject.registerClass({
              progress,
          };
      }

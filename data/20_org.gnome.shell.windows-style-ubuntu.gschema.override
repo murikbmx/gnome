@@ -1,0 +1,10 @@
+# Defaults of the Windows-style desktop in the Ubuntu session, where those of
+# ubuntu-settings would win over the ones for GNOME
+
+[org.gnome.desktop.interface:ubuntu]
+gtk-theme='Yaru-blue-dark'
+icon-theme='Yaru-blue-dark'
+
+[org.gnome.shell:ubuntu]
+favorite-apps=['firefox_firefox.desktop', 'org.gnome.Nautilus.desktop', 'snap-store_snap-store.desktop', 'org.gnome.TextEditor.desktop', 'org.gnome.Calculator.desktop', 'org.gnome.Ptyxis.desktop', 'net.nokyan.Resources.desktop', 'org.gnome.SystemMonitor.desktop']
+start-menu-pinned-apps=['org.gnome.Settings.desktop', 'org.gnome.Nautilus.desktop', 'firefox_firefox.desktop', 'google-chrome.desktop', 'thunderbird_thunderbird.desktop', 'org.gnome.Ptyxis.desktop', 'org.gnome.TextEditor.desktop', 'org.gnome.Calculator.desktop', 'libreoffice-startcenter.desktop', 'snap-store_snap-store.desktop', 'com.mattjakeman.ExtensionManager.desktop']

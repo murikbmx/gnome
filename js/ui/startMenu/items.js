@@ -11,6 +11,7 @@ import Pango from 'gi://Pango';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 
+import * as BoxPointer from '../boxpointer.js';
 import * as DND from '../dnd.js';
 import * as Main from '../main.js';
 import {FileMenu, PowerMenu, StartAppMenu} from './menus.js';
@@ -38,7 +39,7 @@ class StartMenuItem extends St.Button {
             can_focus: true,
             track_hover: true,
             reactive: true,
-            button_mask: St.ButtonMask.PRIMARY | St.ButtonMask.MIDDLE,
+            button_mask: St.ButtonMask.ONE | St.ButtonMask.TWO,
             pivot_point: new Graphene.Point({x: 0.5, y: 0.5}),
             ...params,
         });
@@ -142,7 +143,7 @@ class StartMenuItem extends St.Button {
         }
 
         this._view.hideTooltip();
-        this._contextMenu.open();
+        this._contextMenu.open(BoxPointer.PopupAnimation.FULL);
         if (focusFirst)
             this._contextMenu.actor.navigate_focus(null, St.DirectionType.TAB_FORWARD, false);
     }
@@ -262,7 +263,7 @@ export const PinnedAppItem = GObject.registerClass({
 
     _onDragBegin() {
         this._view.hideTooltip();
-        this._contextMenu?.close();
+        this._contextMenu?.close(BoxPointer.PopupAnimation.FULL);
 
         this.ease({
             scale_x: 0.5,

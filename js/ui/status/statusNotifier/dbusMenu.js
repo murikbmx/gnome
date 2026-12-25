@@ -8,6 +8,7 @@ import GLib from 'gi://GLib';
 import St from 'gi://St';
 
 import {loadInterfaceXML} from '../../../misc/fileUtils.js';
+import * as BoxPointer from '../../boxpointer.js';
 import * as Main from '../../main.js';
 import * as PopupMenu from '../../popupMenu.js';
 import {isCancelled} from './item.js';
@@ -51,12 +52,13 @@ class TrayItemMenu extends PopupMenu.PopupMenu {
         let previous = this._openedSubMenu;
         this._openedSubMenu = submenu;
         while (previous && !parents.has(previous)) {
-            previous.close();
+            previous.close(BoxPointer.PopupAnimation.FULL);
             previous = previous._parent;
         }
     }
 
-    open(params) {
+    // Returns whether there was something to show
+    open(animate) {
         this.setArrowSide(Main.layoutManager.panelSide);
 
         const workArea = Main.layoutManager.getWorkAreaForMonitor(
@@ -66,11 +68,12 @@ class TrayItemMenu extends PopupMenu.PopupMenu {
         const maxHeight = Math.round((workArea.height - margins) / scaleFactor);
         this.actor.style = `max-height: ${maxHeight}px;`;
 
-        return super.open(params);
+        super.open(animate);
+        return this.isOpen;
     }
 
     destroy() {
-        this.close({animate: false});
+        this.close();
         this.sourceActor = null;
         super.destroy();
     }
@@ -124,8 +127,8 @@ export class DBusMenuClient {
 
     toggle() {
         if (this.menu.isOpen) {
-            this.menu.close();
-        } else if (!this.menu.open()) {
+            this.menu.close(BoxPointer.PopupAnimation.FULL);
+        } else if (!this.menu.open(BoxPointer.PopupAnimation.FULL)) {
             // Still empty
             this._openWhenLoaded = true;
             this._aboutToShow(0)
@@ -203,7 +206,7 @@ export class DBusMenuClient {
 
         if (this._openWhenLoaded) {
             this._openWhenLoaded = false;
-            this.menu.open();
+            this.menu.open(BoxPointer.PopupAnimation.FULL);
         }
     }
 
@@ -369,7 +372,7 @@ export class DBusMenuClient {
 
         item.setSensitive(this._get(props, 'enabled', 'b') ?? true);
         if (kind === Kind.SUBMENU && !item.visible)
-            item.menu.close({animate: false});
+            item.menu.close();
 
         const toggled = this._get(props, 'toggle-state', 'i') === 1;
         const toggleType = this._get(props, 'toggle-type', 's');

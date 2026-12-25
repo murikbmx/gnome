@@ -1,24 +1,26 @@
 # GNOME Shell
 
-## Debian build with a Windows-style desktop
+## Ubuntu build with a Windows-style desktop
 
-This is a modified GNOME Shell **for Debian**, with a taskbar, start menu and
-desktop icons built into the shell. It is not an official GNOME or Debian package.
+This is a modified GNOME Shell **for Ubuntu 26.04**, with a taskbar, start menu and
+desktop icons built into the shell. It is not an official GNOME or Ubuntu package.
 
-| Branch | Debian release | GNOME Shell |
+| Branch | Release | GNOME Shell |
 | --- | --- | --- |
 | `gnome-48` | Debian 13 (trixie) | 48.7 |
+| `gnome-50` | Ubuntu 26.04 LTS | 50.7 |
 | `gnome-51` | Debian testing | 51.2 |
 
-**This branch, `gnome-51`, is for Debian testing** and is based on GNOME Shell 51.2.
-It has no `debian/` directory: the packages are built with the packaging of
-the `gnome-shell` source package in Debian testing.
+**This branch, `gnome-50`, is for Ubuntu 26.04** and is based on GNOME Shell 50.7.
+The packaging in `debian/` is the one of Ubuntu, without the patches for authd:
+don't install this build if you log in with authd (Entra ID, Google).
 
 ### Установка
 
-Только для **Debian testing**, amd64. На других версиях Debian пакеты не подойдут.
+Только для **Ubuntu 26.04**, amd64. На других версиях Ubuntu и на Debian пакеты не подойдут.
+Если вы входите в систему через authd (Entra ID, Google), не ставьте эту сборку.
 
-1. Скачайте все файлы `.deb` со страницы [релизов](https://github.com/murikbmx/gnome/releases) для Debian testing в пустую папку.
+1. Скачайте все файлы `.deb` со страницы [релизов](https://github.com/murikbmx/gnome/releases) для Ubuntu 26.04 в пустую папку.
 2. Откройте в этой папке терминал и выполните:
 
    ```
@@ -28,28 +30,28 @@ the `gnome-shell` source package in Debian testing.
 
 3. Выйдите из сеанса и войдите снова.
 
-Обновление GNOME Shell из Debian заменит эту сборку. Чтобы этого не случилось,
-выполните `sudo apt-mark hold gnome-shell gnome-shell-common`. Обновления безопасности
-для этих пакетов тогда тоже не будут ставиться.
+Чтобы обновление из Ubuntu не заменило эту сборку, выполните
+`sudo apt-mark hold gnome-shell gnome-shell-common gnome-shell-extension-prefs`.
+Обновления безопасности для этих пакетов тогда тоже не будут ставиться.
 
 Вернуть обычный GNOME Shell:
 
 ```
-sudo apt-mark unhold gnome-shell gnome-shell-common
-sudo apt install --allow-downgrades gnome-shell/testing gnome-shell-common/testing
+sudo apt-mark unhold gnome-shell gnome-shell-common gnome-shell-extension-prefs
+sudo apt install --allow-downgrades gnome-shell/resolute-updates gnome-shell-common/resolute-updates gnome-shell-extension-prefs/resolute-updates
 ```
 
 ### Installation
 
-For **Debian testing**, amd64 only.
+For **Ubuntu 26.04**, amd64 only. Don't install it if you log in with authd.
 
-1. Download all `.deb` files for Debian testing from the [releases](https://github.com/murikbmx/gnome/releases) into an empty directory.
+1. Download all `.deb` files for Ubuntu 26.04 from the [releases](https://github.com/murikbmx/gnome/releases) into an empty directory.
 2. In that directory, run `sudo apt update`, then `sudo apt install --reinstall ./*.deb`.
 3. Log out and log in again.
 
-A GNOME Shell update from Debian replaces this build. To prevent that, run
-`sudo apt-mark hold gnome-shell gnome-shell-common`; this also holds back security updates
-of these packages. To go back to the GNOME Shell of Debian, run the two commands above.
+To keep an update from Ubuntu from replacing this build, run
+`sudo apt-mark hold gnome-shell gnome-shell-common gnome-shell-extension-prefs`; this also holds back security updates
+of these packages. To go back to the GNOME Shell of Ubuntu, run the two commands above.
 
 The rest of this file is the original GNOME Shell README.
 

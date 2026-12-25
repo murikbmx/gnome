@@ -28,7 +28,7 @@ class ScreenshotToggle extends QuickToggle {
             Main.screenshotUI.open().catch(logError);
             return GLib.SOURCE_REMOVE;
         });
-        Main.panel.statusArea.quickSettings.menu.close({animate: false});
+        Main.panel.statusArea.quickSettings.menu.close();
     }
 
     _sync() {

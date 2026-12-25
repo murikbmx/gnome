@@ -12,10 +12,10 @@ Forwarded: not-needed
  2 files changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/js/ui/main.js b/js/ui/main.js
-index 1276066..b3c5afe 100644
+index f052afc..22c302e 100644
 --- a/js/ui/main.js
 +++ b/js/ui/main.js
-@@ -611,7 +611,7 @@ export function reloadThemeResource() {
+@@ -621,7 +621,7 @@ export function reloadThemeResource() {
  
  /** @private */
  function _loadIcons() {
@@ -25,7 +25,7 @@ index 1276066..b3c5afe 100644
  }
  
 diff --git a/js/ui/sessionMode.js b/js/ui/sessionMode.js
-index 1ca264b..7d1be3e 100644
+index 9897078..921d187 100644
 --- a/js/ui/sessionMode.js
 +++ b/js/ui/sessionMode.js
 @@ -24,6 +24,7 @@ const _modes = {

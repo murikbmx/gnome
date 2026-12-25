@@ -15,10 +15,10 @@ Bug-Ubuntu: https://bugs.launchpad.net/ubuntu/+source/gnome-shell/+bug/2148588
  1 file changed, 14 insertions(+), 9 deletions(-)
 
 diff --git a/js/ui/ctrlAltTab.js b/js/ui/ctrlAltTab.js
-index 618cf3e..3a2b3ab 100644
+index df8e49d..d9c4fb3 100644
 --- a/js/ui/ctrlAltTab.js
 +++ b/js/ui/ctrlAltTab.js
-@@ -17,12 +17,6 @@ export const SortGroup = {
+@@ -19,12 +19,6 @@ export const SortGroup = {
  export class CtrlAltTabManager {
      constructor() {
          this._items = [];
@@ -31,7 +31,7 @@ index 618cf3e..3a2b3ab 100644
      }
  
      addGroup(root, name, icon, params) {
-@@ -81,12 +75,23 @@ export class CtrlAltTabManager {
+@@ -83,12 +77,23 @@ export class CtrlAltTabManager {
      popup(backward, binding, mask) {
          // Start with the set of focus groups that are currently mapped
          const items = this._items.filter(item => item.proxy.mapped);

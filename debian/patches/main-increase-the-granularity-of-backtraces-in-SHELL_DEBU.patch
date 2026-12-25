@@ -146,10 +146,10 @@ index 59d78ea..06425b7 100644
    shell_dbus_init ();
    shell_a11y_init ();
 diff --git a/src/shell-global.c b/src/shell-global.c
-index c6a0e27..1e1ca0c 100644
+index c31c8a0..f028b49 100644
 --- a/src/shell-global.c
 +++ b/src/shell-global.c
-@@ -1810,11 +1810,15 @@ shell_global_get_debug_flags (ShellGlobal *global)
+@@ -1791,11 +1791,15 @@ shell_global_get_debug_flags (ShellGlobal *global)
  /**
   * shell_global_set_debug_flags:
   * @global: a #ShellGlobal

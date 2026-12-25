@@ -4,28 +4,49 @@ import GObject from 'gi://GObject';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 
+const BUFFER_PADDING = 3;
+
 const CORNER_DECLARATIONS = `
 uniform vec2 actor_size;
+uniform vec2 buffer_size;
+uniform vec2 buffer_offset;
 uniform float corner_radius;
 `;
 
 const CORNER_CODE = `
-vec2 corner = abs(cogl_tex_coord_in[0].xy * actor_size - actor_size * 0.5) -
+vec2 position = cogl_tex_coord_in[0].xy * buffer_size + buffer_offset;
+vec2 corner = abs(position - actor_size * 0.5) -
     (actor_size * 0.5 - corner_radius);
 float distance_to_edge = length(max(corner, 0.0)) - corner_radius;
 cogl_color_out *= clamp(0.5 - distance_to_edge, 0.0, 1.0);
 `;
 
 const RoundedCornersEffect = GObject.registerClass(
-class RoundedCornersEffect extends Clutter.ShaderEffect {
-    vfunc_get_static_snippet() {
-        return Cogl.Snippet.new(Cogl.SnippetHook.FRAGMENT,
-            CORNER_DECLARATIONS, CORNER_CODE);
+class RoundedCornersEffect extends Shell.GLSLEffect {
+    _init(params) {
+        super._init(params);
+
+        this._sizeLocation = this.get_uniform_location('actor_size');
+        this._bufferSizeLocation = this.get_uniform_location('buffer_size');
+        this._bufferOffsetLocation = this.get_uniform_location('buffer_offset');
+        this._radiusLocation = this.get_uniform_location('corner_radius');
+    }
+
+    vfunc_build_pipeline() {
+        this.add_glsl_snippet(Cogl.SnippetHook.FRAGMENT,
+            CORNER_DECLARATIONS, CORNER_CODE, false);
     }
 
     update(width, height, radius) {
-        this.set_uniform_float('actor_size', 2, [width, height]);
-        this.set_uniform_float('corner_radius', 1, [radius]);
+        this.set_uniform_float(this._sizeLocation, 2, [width, height]);
+        // The buffer is larger than the actor, see
+        // _clutter_actor_box_enlarge_for_effects() in Clutter
+        this.set_uniform_float(this._bufferSizeLocation, 2,
+            [Math.round(width) + BUFFER_PADDING, Math.round(height) + BUFFER_PADDING]);
+        this.set_uniform_float(this._bufferOffsetLocation, 2,
+            [Math.ceil(width + 0.75) - Math.round(width) - BUFFER_PADDING,
+                Math.ceil(height + 0.75) - Math.round(height) - BUFFER_PADDING]);
+        this.set_uniform_float(this._radiusLocation, 1, [radius]);
         this.queue_repaint();
     }
 });
@@ -109,8 +130,14 @@ class BlurBackdrop extends Clutter.Actor {
         childBox.set_size(width, height);
         this._content.allocate(childBox);
         this._tint?.allocate(childBox);
-        for (const clone of this._content)
-            clone.allocate_preferred_size(0, 0);
+        // Clones are scaled if their size is not the one of the source, which
+        // can be larger than its preferred size
+        for (const clone of this._content) {
+            const cloneBox = new Clutter.ActorBox();
+            if (clone.source)
+                cloneBox.set_size(...clone.source.allocation.get_size());
+            clone.allocate(cloneBox);
+        }
         this.updateOffset();
     }
 

@@ -18,10 +18,10 @@ Bug-Ubuntu: https://launchpad.net/bugs/2145786
  3 files changed, 83 insertions(+), 1 deletion(-)
 
 diff --git a/js/gdm/loginDialog.js b/js/gdm/loginDialog.js
-index 728ff4e..e55166b 100644
+index 6a9f071..a2f9b4d 100644
 --- a/js/gdm/loginDialog.js
 +++ b/js/gdm/loginDialog.js
-@@ -1078,7 +1078,8 @@ export const LoginDialog = GObject.registerClass({
+@@ -1035,7 +1035,8 @@ export const LoginDialog = GObject.registerClass({
          const resourceScale = this._logoBin.get_resource_scale();
          if (this._logoFile) {
              const scaleFactor = St.ThemeContext.get_for_stage(global.stage).scale_factor;
@@ -32,10 +32,10 @@ index 728ff4e..e55166b 100644
                  -1, -1,
                  scaleFactor, resourceScale);
 diff --git a/src/st/st-texture-cache.c b/src/st/st-texture-cache.c
-index daba9f6..569780a 100644
+index 133d948..2696db3 100644
 --- a/src/st/st-texture-cache.c
 +++ b/src/st/st-texture-cache.c
-@@ -1199,6 +1199,79 @@ st_texture_cache_load_file_async (StTextureCache *cache,
+@@ -1238,6 +1238,79 @@ st_texture_cache_load_file_async (StTextureCache *cache,
    return actor;
  }
  

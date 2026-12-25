@@ -15,9 +15,6 @@ export class WindowEffects {
         // Window actors which are about to change their size due to a
         // state change, with their frame rect before the change
         this._pendingSizeChanges = new Map();
-
-        // The pointer or touch point that is dragging a window
-        this._grabSprite = null;
     }
 
     // Called once from main.js after the layout manager has been initialised
@@ -25,17 +22,15 @@ export class WindowEffects {
         global.settings.connect(`changed::${WOBBLY_WINDOWS_KEY}`,
             () => this._sync());
         St.Settings.get().connectObject(
-            'notify::enable-animations', () => this._sync(),
-            'notify::reduced-motion', () => this._sync(), this);
+            'notify::enable-animations', () => this._sync(), this);
         this._sync();
     }
 
     _sync() {
-        const {enableAnimations, reducedMotion} = St.Settings.get();
+        const {enableAnimations} = St.Settings.get();
         const enabled =
             global.settings.get_boolean(WOBBLY_WINDOWS_KEY) &&
-            enableAnimations &&
-            reducedMotion !== St.ReducedMotion.REDUCE;
+            enableAnimations;
 
         if (this._enabled === enabled)
             return;
@@ -71,7 +66,6 @@ export class WindowEffects {
 
         this._stopAllEffects();
         this._pendingSizeChanges.clear();
-        this._grabSprite = null;
     }
 
     _stopEffect(actor) {
@@ -102,15 +96,14 @@ export class WindowEffects {
         otherEffects.forEach(e => actor.add_effect(e));
 
         if (type === WobbleType.MOVE) {
-            const coords = this._grabSprite?.get_coords();
-            const [x, y] = coords ? [coords.x, coords.y] : global.get_pointer();
+            const [x, y] = global.get_pointer();
             effect.start(x, y);
         } else {
             effect.start();
         }
     }
 
-    _onGrabOpBegin(_display, window, op, sprite) {
+    _onGrabOpBegin(_display, window, op) {
         if (op !== Meta.GrabOp.MOVING && op !== Meta.GrabOp.MOVING_UNCONSTRAINED)
             return;
 
@@ -118,12 +111,10 @@ export class WindowEffects {
         if (!actor)
             return;
 
-        this._grabSprite = sprite;
         this._startEffect(actor, WobbleType.MOVE);
     }
 
     _onGrabOpEnd(_display, window) {
-        this._grabSprite = null;
         window?.get_compositor_private()?.get_effect(EFFECT_NAME)?.release();
     }
 

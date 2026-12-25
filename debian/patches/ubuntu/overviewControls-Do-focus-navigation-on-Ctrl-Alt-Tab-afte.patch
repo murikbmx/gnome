@@ -21,10 +21,10 @@ Bug-Ubuntu: https://bugs.launchpad.net/ubuntu/+source/gnome-shell/+bug/2148587
  2 files changed, 19 insertions(+), 7 deletions(-)
 
 diff --git a/js/ui/ctrlAltTab.js b/js/ui/ctrlAltTab.js
-index 03f8c44..2c48ce6 100644
+index 773d40e..b92b001 100644
 --- a/js/ui/ctrlAltTab.js
 +++ b/js/ui/ctrlAltTab.js
-@@ -49,7 +49,7 @@ export class CtrlAltTabManager {
+@@ -51,7 +51,7 @@ export class CtrlAltTabManager {
  
      focusGroup(item, timestamp) {
          if (item.focusCallback) {
@@ -34,10 +34,10 @@ index 03f8c44..2c48ce6 100644
              if (!Main.overview.visible)
                  global.display.unset_input_focus(timestamp);
 diff --git a/js/ui/overviewControls.js b/js/ui/overviewControls.js
-index 5f951ab..ff23fc9 100644
+index 79178cd..b8f294d 100644
 --- a/js/ui/overviewControls.js
 +++ b/js/ui/overviewControls.js
-@@ -422,10 +422,16 @@ class ControlsManager extends St.Widget {
+@@ -424,10 +424,16 @@ class ControlsManager extends St.Widget {
              _('Apps'),
              'shell-focus-app-grid-symbolic', {
                  proxy: this,
@@ -57,7 +57,7 @@ index 5f951ab..ff23fc9 100644
                  },
              });
  
-@@ -434,10 +440,16 @@ class ControlsManager extends St.Widget {
+@@ -436,10 +442,16 @@ class ControlsManager extends St.Widget {
              _('Windows'),
              'shell-focus-windows-symbolic', {
                  proxy: this,
