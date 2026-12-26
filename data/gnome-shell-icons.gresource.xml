@@ -57,6 +57,7 @@
     <file preprocess="xml-stripblanks">scalable/status/keyboard-brightness-off-symbolic.svg</file>
     <file preprocess="xml-stripblanks">scalable/status/message-indicator-symbolic.svg</file>
     <file preprocess="xml-stripblanks">scalable/status/no-notifications-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">scalable/status/notification-bell-symbolic.svg</file>
     <file preprocess="xml-stripblanks">scalable/status/osk-caps-lock-symbolic.svg</file>
     <file preprocess="xml-stripblanks">scalable/status/osk-delete-symbolic.svg</file>
     <file preprocess="xml-stripblanks">scalable/status/osk-emoji-picker-symbolic.svg</file>
