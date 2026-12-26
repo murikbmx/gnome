@@ -1,3 +1,10 @@
+gnome-shell (50.7-0ubuntu0+win2) UNRELEASED; urgency=medium
+
+  * panel: Add an indicator to open and eject removable drives
+  * dateMenu: Show a bell next to the clock for new notifications
+
+ -- local <local@localhost>  Sat, 26 Dec 2026 13:30:56 +0500
+
 gnome-shell (50.7-0ubuntu0+win1) UNRELEASED; urgency=medium
 
   * New upstream release
