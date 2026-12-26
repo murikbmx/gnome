@@ -181,6 +181,7 @@
     <file>ui/status/nightLight.js</file>
     <file>ui/status/powerProfiles.js</file>
     <file>ui/status/remoteAccess.js</file>
+    <file>ui/status/removableDrives.js</file>
     <file>ui/status/rfkill.js</file>
     <file>ui/status/screenshot.js</file>
     <file>ui/status/statusNotifier/buttons.js</file>
