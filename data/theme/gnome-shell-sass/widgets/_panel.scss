@@ -207,6 +207,22 @@ $bottom_panel_padding: 2px;
     .panel-status-indicators-box > .system-status-icon { padding: 0 $bottom_panel_padding; }
   }
 
+  // the bell and the clock are as far apart as the icons next to them
+  #panelRight .panel-button.clock-display {
+    -natural-hpadding: 0;
+    -minimum-hpadding: 0;
+
+    .clock {
+      padding-left: 5px;
+      padding-right: 5px;
+    }
+
+    .messages-indicator {
+      margin-left: 8px;
+      margin-right: 6px;
+    }
+  }
+
   // the blurred wallpaper is below the tint, so there is no need for more
   &.blurred { background-color: transparent; }
   .panel-tint { background-color: transparentize($bottom_panel_bg_color, .35); }

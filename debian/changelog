@@ -1,6 +1,7 @@
 gnome-shell (48.7-0+deb13u2+win3) UNRELEASED; urgency=medium
 
   * panel: Add an indicator to open and eject removable drives
+  * dateMenu: Show a bell next to the clock for new notifications
 
  -- local <local@localhost>  Sat, 26 Dec 2026 08:06:51 -0000
 

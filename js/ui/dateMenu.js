@@ -741,13 +741,16 @@ class WeatherSection extends St.Button {
 
 const MessagesIndicator = GObject.registerClass(
 class MessagesIndicator extends St.Icon {
-    _init() {
+    _init(menu) {
         super._init({
             style_class: 'messages-indicator',
             visible: false,
             y_expand: true,
             y_align: Clutter.ActorAlign.CENTER,
         });
+
+        this._menu = menu;
+        this._menu.connect('open-state-changed', () => this._sync());
 
         this._sources = [];
         this._count = 0;
@@ -792,13 +795,19 @@ class MessagesIndicator extends St.Icon {
     }
 
     _sync() {
+        // Opening the menu acknowledges the notifications. Stay in place until
+        // it closes, or the panel would move below the pointer and the menu
+        // of the button next to the clock would open instead
+        if (this._menu.isOpen && this.visible)
+            return;
+
         // Do Not Disturb is no reason to show an icon next to the clock,
         // except on the login screen with its regular top bar
         const doNotDisturb = Main.sessionMode.isGreeter &&
             !this._settings.get_boolean('show-banners');
         this.icon_name = doNotDisturb
             ? 'notifications-disabled-symbolic'
-            : 'message-indicator-symbolic';
+            : 'notification-bell-symbolic';
         this.visible = doNotDisturb || this._count > 0;
     }
 });
@@ -873,21 +882,27 @@ class DateMenuButton extends PanelMenu.Button {
         this._clockDisplay.clutter_text.y_align = Clutter.ActorAlign.CENTER;
         this._clockDisplay.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
 
-        this._indicator = new MessagesIndicator();
-
-        const indicatorPad = new St.Widget();
-        this._indicator.bind_property('visible',
-            indicatorPad, 'visible',
-            GObject.BindingFlags.SYNC_CREATE);
-        indicatorPad.add_constraint(new Clutter.BindConstraint({
-            source: this._indicator,
-            coordinate: Clutter.BindCoordinate.SIZE,
-        }));
+        this._indicator = new MessagesIndicator(this.menu);
 
         let box = new St.BoxLayout({style_class: 'clock-display-box'});
-        box.add_child(indicatorPad);
-        box.add_child(this._clockDisplay);
-        box.add_child(this._indicator);
+        if (Main.sessionMode.isGreeter) {
+            // Keep the clock centered in the top bar of the login screen
+            const indicatorPad = new St.Widget();
+            this._indicator.bind_property('visible',
+                indicatorPad, 'visible',
+                GObject.BindingFlags.SYNC_CREATE);
+            indicatorPad.add_constraint(new Clutter.BindConstraint({
+                source: this._indicator,
+                coordinate: Clutter.BindCoordinate.SIZE,
+            }));
+
+            box.add_child(indicatorPad);
+            box.add_child(this._clockDisplay);
+            box.add_child(this._indicator);
+        } else {
+            box.add_child(this._indicator);
+            box.add_child(this._clockDisplay);
+        }
 
         this.label_actor = this._clockDisplay;
         this.add_child(box);
