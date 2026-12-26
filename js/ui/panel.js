@@ -44,6 +44,7 @@ import {DateMenuButton} from './dateMenu.js';
 import {ATIndicator} from './status/accessibility.js';
 import {InputSourceIndicator} from './status/keyboard.js';
 import {NetSpeedIndicator} from './status/netSpeed.js';
+import {RemovableDrivesIndicator} from './status/removableDrives.js';
 import {TrayOverflowIndicator} from './status/trayOverflow.js';
 import {StartMenuButton} from './startMenu.js';
 import {TaskbarButton} from './taskbar.js';
@@ -660,6 +661,7 @@ const PANEL_ITEM_IMPLEMENTATIONS = {
     'startMenu': StartMenuButton,
     'taskbar': TaskbarButton,
     'netSpeed': NetSpeedIndicator,
+    'removableDrives': RemovableDrivesIndicator,
     'trayOverflow': TrayOverflowIndicator,
     'showDesktop': ShowDesktopButton,
 };

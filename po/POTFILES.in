@@ -88,6 +88,7 @@ js/ui/status/network.js
 js/ui/status/nightLight.js
 js/ui/status/powerProfiles.js
 js/ui/status/remoteAccess.js
+js/ui/status/removableDrives.js
 js/ui/status/rfkill.js
 js/ui/status/screenshot.js
 js/ui/status/system.js

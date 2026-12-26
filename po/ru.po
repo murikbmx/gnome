@@ -3774,6 +3774,30 @@ msgstr "Обзор"
 msgid "Network Speed"
 msgstr "Скорость сети"
 
+#: js/ui/status/removableDrives.js
+msgid "Removable Drives"
+msgstr "Съёмные диски"
+
+#: js/ui/status/removableDrives.js
+#, javascript-format
+msgid "Ejecting “%s”…"
+msgstr "Извлечение «%s»…"
+
+#: js/ui/status/removableDrives.js
+#, javascript-format
+msgid "Eject “%s”"
+msgstr "Извлечь «%s»"
+
+#: js/ui/status/removableDrives.js
+#, javascript-format
+msgid "Unable to open “%s”"
+msgstr "Не удалось открыть «%s»"
+
+#: js/ui/status/removableDrives.js
+#, javascript-format
+msgid "Unable to eject “%s”"
+msgstr "Не удалось извлечь «%s»"
+
 #: js/ui/status/trayOverflow.js
 msgid "Tray Icons"
 msgstr "Значки в трее"

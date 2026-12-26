@@ -96,7 +96,8 @@ const _modes = {
             center: [],
             right: [
                 'screenRecording', 'screenSharing', 'netSpeed', 'trayOverflow',
-                'dwellClick', 'a11y', 'keyboard', 'quickSettings', 'dateMenu', 'showDesktop',
+                'dwellClick', 'a11y', 'removableDrives', 'keyboard', 'quickSettings', 'dateMenu',
+                'showDesktop',
             ],
         },
     },

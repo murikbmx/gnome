@@ -1,3 +1,9 @@
+gnome-shell (48.7-0+deb13u2+win3) UNRELEASED; urgency=medium
+
+  * panel: Add an indicator to open and eject removable drives
+
+ -- local <local@localhost>  Sat, 26 Dec 2026 08:06:51 -0000
+
 gnome-shell (48.7-0+deb13u2+win2) UNRELEASED; urgency=medium
 
   * taskbar: Make the indicator of running apps half as wide
